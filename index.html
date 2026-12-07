@@ -203,7 +203,7 @@ function remote(fn, ...args){
   return fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({fn, args}), redirect:'follow', signal: ctl?ctl.signal:undefined})
     .then(r=>r.json())
     .catch(()=>{ throw 'Nepavyko susisiekti su serveriu. Patikrink interneto ryšį.'; })
-    .then(r=>{ if(r && r.__error) throw r.__error; const v=r?r.result:null; syncClock(v, t0); return v; })
+    .then(r=>{ if(r && r.__error) throw (/^Nežinoma užklausa/.test(r.__error) ? 'Serveris atsako, bet jame įdiegtas ne šio žaidimo Code.gs (tikriausiai „Turtingiausio studento“). Žr. DIEGIMAS.md, 1 žingsnis.' : r.__error); const v=r?r.result:null; syncClock(v, t0); return v; })
     .finally(()=>clearTimeout(t));
 }
 function syncClock(v, t0){

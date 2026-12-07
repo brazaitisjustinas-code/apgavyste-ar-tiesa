@@ -160,13 +160,13 @@ details summary{cursor:pointer;font-weight:700}
 <main id="app"><p><span class="spin"></span> Kraunama…</p></main>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="config.js"></script>
+<script src="config.js?v=3"></script>
 <script>
 window.__showErr = function(msg){ var m=document.getElementById('app'); if(m) m.innerHTML='<div class="card" style="border-color:#FF6B6B"><h2>Nepavyko paleisti žaidimo</h2><p>Nufotografuok šį pranešimą ir parodyk mokytojui.</p><p class="mono" style="font-size:13px">'+String(msg).replace(/</g,'&lt;')+'</p></div>'; };
 window.addEventListener('error', function(e){ window.__showErr((e.message||'Klaida')+(e.lineno?' (eilutė '+e.lineno+')':'')); });
 </script>
-<script src="situacijos.js"></script>
-<script src="variklis.js"></script>
+<script src="situacijos.js?v=3"></script>
+<script src="variklis.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" async></script>
 <script>
 /* =========================================================

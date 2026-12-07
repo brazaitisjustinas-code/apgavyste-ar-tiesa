@@ -17,8 +17,14 @@ function apgEngine(store, cfg) {
   function st() {
     var p = store.getProps();
     if (!p.code || !p.gameId) {
-      p = { code: code4(), gameId: store.uuid(), round: '', assigned: '', finished: '', played: '[]', pc: '0' };
-      store.setProps(p);
+      // Pirmą kartą žaidimą sukuriame su užraktu, kad kelios vienu metu atėjusios užklausos nesukurtų skirtingų kodų.
+      p = store.lock(function () {
+        var q = store.getProps();
+        if (q.code && q.gameId) return q;
+        q = { code: code4(), gameId: store.uuid(), round: '', assigned: '', finished: '', played: '[]', pc: '0' };
+        store.setProps(q);
+        return q;
+      });
     }
     var r = J(p.round);
     return { code: p.code, gameId: p.gameId, round: r, assigned: !!(r && p.assigned === String(r.n)),

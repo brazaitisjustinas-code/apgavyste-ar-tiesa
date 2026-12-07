@@ -1,0 +1,53 @@
+# „Apgavystė ar tiesa?“: diegimas
+
+Žaidimas apie finansines apgavystes 9–12 klasių mokiniams. 10 situacijų, kiekviena apie 4 minutes:
+
+1. **Rašymas (3 min.).** Kiekvienas mokinys tampa sukčiumi ir parašo apgaulingą žinutę pagal situaciją. Šalia – patarimai „Kaip sukčiai tai daro“.
+2. **Spėjimas (1 min.).** Žinutė iškeliauja atsitiktiniam klasės draugui. Kiekvienas mokinys gauna kito žaidėjo apgaulingą žinutę ir tikrą žinutę ta pačia tema ir turi atpažinti apgavystę. Šalia – patarimai „Ką patikrinti“.
+3. **Aptarimas.** Mokinys mato, kuri žinutė buvo tikra ir kodėl, kas parašė apgavystę ir kokius triukus naudojo, ar jo paties žinutė ką nors apgavo. Mokytojo skyde – žinutės, kurios apgavo daugiausia.
+
+Taškai: +100 už atpažintą apgavystę, +100 kai tavo žinutė apgavo kitą žaidėją, +20 už parašytą žinutę.
+
+Žaidimas turi savo atskirą svetainę (repozitorija `apgavyste-ar-tiesa`, GitHub Pages iš `main` šakos):
+`https://brazaitisjustinas-code.github.io/apgavyste-ar-tiesa/`
+
+Failai:
+- `index.html` – žaidimas.
+- `situacijos.js` – 10 situacijų tekstai: tikros žinutės, patarimai, taisyklės. Tekstus taisyk čia.
+- `variklis.js` – žaidimo logika (ta pati ir serveryje).
+- `config.js` – serverio adresas.
+- `Code.gs` – serveris. Jo GitHub'e nėra (jame PIN kodas), jis yra projekto failuose.
+
+## 1. Serveris Google lentelėje (vieną kartą, ~10 min.)
+Šiam žaidimui reikia **atskiros** lentelės ir atskiro Apps Script diegimo (ne to paties kaip „Turtingiausio studento“).
+
+1. Atsidaryk https://sheets.new ir pavadink lentelę „Apgavystė ar tiesa?“.
+2. **Plėtiniai → Apps Script**.
+3. Ištrink `Code.gs` turinį ir įklijuok viską iš projekto failo **Code.gs**.
+4. Eilutėje `MOKYTOJO_PIN = '1234'` įrašyk savo PIN kodą. Jei nori, įrašyk ir `TRUMPA_NUORODA`.
+5. Spausk 💾, tada **Diegti → Naujas diegimas → Žiniatinklio programa**. „Vykdyti kaip“: **Aš**, „Kas turi prieigą“: **Bet kas**. Spausk **Diegti** ir leisk prieigą.
+6. Nukopijuok adresą, kuris baigiasi `/exec`. Atsidarius jį naršyklėje turi pasirodyti tekstas „Žaidimo „Apgavystė ar tiesa?“ serveris veikia“.
+7. GitHub'e atsidaryk `config.js`, spausk pieštuką ✏️ ir tarp kabučių įklijuok `/exec` adresą:
+   ```
+   window.ZAIDIMO_API = 'https://script.google.com/macros/s/…/exec';
+   ```
+   Spausk **Commit changes**. Po 1–2 min. žaidimas veiks.
+
+## 2. Žaidimas pamokoje
+- **Mokytojo skydas:** `https://brazaitisjustinas-code.github.io/apgavyste-ar-tiesa/?mokytojas`, įvesk PIN.
+- **Mokiniai** nuskenuoja QR kodą skyde arba atsidaro adresą ir įveda 4 skaitmenų kodą bei vardą.
+- Skyde pasirink situaciją (pagal nutylėjimą – kita nežaista), rašymo ir spėjimo laiką ir spausk **Pradėti situaciją**.
+- Jei visi parašė anksčiau, spausk **Baigti rašymą** (mokiniams lieka 5 s). Spėjimą irgi galima baigti anksčiau.
+- Rašymo metu skyde matai visas žinutes. Netinkamą žinutę gali **Atmesti**: jos gavėjas gaus sistemos pavyzdį, o autorius taškų negaus.
+- Po spėjimo skyde matai, kiek procentų atpažino apgavystę, ir žinutes, kurios apgavo daugiausia. Tai geras metas aptarti situaciją su klase.
+- Po 10 situacijų spausk **Baigti žaidimą**: mokiniai pamatys savo vietą, lyderius ir 10 taisyklių atmintinę.
+- **Naujas žaidimas** sukuria naują kodą. Senų žaidimų duomenys lieka lentelėje (stulpelis „žaidimo id“).
+
+Duomenys kaupiami lentelės lapuose „Žaidėjai“, „Žinutės“ ir „Spėjimai“.
+
+## Peržiūra be serverio
+Kol `config.js` adresas tuščias, žaidimas veikia peržiūros režimu vienoje naršyklėje: mokytojo skydas su `?mokytojas` (PIN 1234), o mokinių langus atsidaryk kituose skirtukuose. Tinka išbandyti žaidimą prieš pamoką.
+
+## Kai keisi failus
+- Pakeitei `situacijos.js` ar `index.html`: užtenka įkelti į GitHub.
+- Pakeitei `variklis.js`: tą patį turinį įklijuok ir į Apps Script `Code.gs` apačią (po eilute „Žemiau – žaidimo variklis“), tada **Tvarkyti diegimus → ✏️ → Versija: nauja versija → Diegti**.

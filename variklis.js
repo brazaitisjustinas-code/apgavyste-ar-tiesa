@@ -58,7 +58,9 @@ function apgEngine(store, cfg) {
     var ps = shuffle(store.players(gid).slice());
     // pirmiausia tikras žinutes rašo tie, kurie jas rašė rečiau
     ps.sort(function (a, b) { return (counts[a.id] || 0) - (counts[b.id] || 0); });
-    var half = Math.floor(ps.length / 2), real = [], scam = [];
+    // Kai žaidėjų nelyginis skaičius, papildoma vieta tenka pakaitomis tai apgavikams, tai tikriems siuntėjams,
+    // todėl vaidmenys keičiasi ir žaidžiant vienam (1 raundas – apgavikas, 2 – tikras siuntėjas ir t. t.).
+    var half = n % 2 ? Math.floor(ps.length / 2) : Math.ceil(ps.length / 2), real = [], scam = [];
     ps.forEach(function (p, i) { if (i < half) { real.push(p.id); counts[p.id] = (counts[p.id] || 0) + 1; } else scam.push(p.id); });
     return { real: real, scam: scam, rc: JSON.stringify(counts) };
   }

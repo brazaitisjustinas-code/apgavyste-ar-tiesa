@@ -141,7 +141,7 @@ window.SITS = [
         tactics: ['pelnas', 'fomo', 'skuba', 'kiti', 'nuoroda'] }
     ],
     rule: 'Didelės „garantuotos“ grąžos nebūna. Tikrink, ar įmonė turi Lietuvos banko leidimą.',
-    act: ['Patikrinti, ar įmonė turi Lietuvos banko leidimą ir nėra įspėjimų sąraše, o pažadų apie garantuotą pelną nesiimti.', 'Pervesti tik pusę sumos ir pažiūrėti, ar tikrai uždirbsi.', 'Užsiregistruoti greitai, kol dar liko vietų.']
+    act: ['Patikrinti, ar įmonė turi Lietuvos banko leidimą ir nėra įspėjimų sąraše, ir netikėti pažadais apie garantuotą pelną.', 'Pervesti tik pusę sumos ir pažiūrėti, ar tikrai uždirbsi.', 'Užsiregistruoti greitai, kol dar liko vietų.']
   },
 
   /* 4 */ {
@@ -237,7 +237,7 @@ window.SITS = [
         text: 'Sveiki,\načiū, kad atsiuntėte gyvenimo aprašymą. Ieškome padavėjo šeštadieniams ir sekmadieniams nuo 10 iki 16 val. Atlygis – 7,80 € už valandą neatskaičius mokesčių, sudarysime darbo sutartį. Jei jums dar nėra 18 metų, reikės tėvų sutikimo.\nKviečiame į pokalbį ketvirtadienį 16 val. kavinėje (Vilniaus g. 12). Jei laikas netinka, atsakykite į šį laišką.\nInga, kavinės vadovė',
         why: 'Nurodytas konkretus darbas, realus valandinis atlygis, darbo sutartis ir adresas. Nieko mokėti nereikia, susitikti siūloma gyvai.' },
       { sender: 'Platforma „Mokau“ <komanda@mokau.lt>', subject: 'Kvietimas tapti korepetitoriumi',
-        text: 'Sveiki,\načiū, kad užsiregistravote mūsų platformoje. Joje galite padėti 5–8 klasių mokiniams pasiruošti kontroliniams darbams. Pamokos kainą (paprastai 10–15 € už valandą) nustatote patys, o platforma pasilieka 15 % komisinį mokestį. Registracija nemokama. Gautas pajamas reikės deklaruoti, kaip tai padaryti, paaiškiname DUK skiltyje.\nKomanda „Mokau“', link: 'mokau.lt/korepetitoriams',
+        text: 'Sveiki,\načiū, kad užsiregistravote mūsų platformoje. Joje galite padėti 5–8 klasių mokiniams pasiruošti kontroliniams darbams. Pamokos kainą (paprastai 10–15 € už valandą) nustatote patys, o platforma pasilieka 15 % komisinį mokestį. Registracija nemokama. Gautas pajamas reikės deklaruoti. Kaip tai padaryti, paaiškiname DUK skiltyje.\nKomanda „Mokau“', link: 'mokau.lt/korepetitoriams',
         why: 'Aiškiai parašyta, kiek uždirbsi ir kiek pasiims platforma. Registracija nemokama, primenama apie mokesčius. Realus darbas už realų atlygį.' }
     ],
     sys: [
@@ -348,7 +348,7 @@ window.SITS = [
         tactics: ['gailestis', 'skuba', 'nuoroda'] }
     ],
     rule: 'Aukok tik patikrintoms organizacijoms ir tik į jų sąskaitą.',
-    act: ['Patikrinti organizaciją Registrų centre ir aukoti tik į organizacijos sąskaitą.', 'Paaukoti iš karto, nes kiekviena minutė svarbi.', 'Pasidalyti įrašu, kad paaukotų kiti, net jei pats nepatikrinai.']
+    act: ['Patikrinti organizaciją Registrų centre ir aukoti tik į organizacijos sąskaitą.', 'Paaukoti iš karto, nes kiekviena minutė svarbi.', 'Pasidalyti įrašu, kad paaukotų kiti, net jei pats(-i) nepatikrinai.']
   },
 
   /* 10 */ {

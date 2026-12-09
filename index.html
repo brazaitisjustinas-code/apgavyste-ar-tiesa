@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link href="personazai.css?v=5" rel="stylesheet">
+<link href="personazai.css?v=6" rel="stylesheet">
 <style>
 /* =========================================================
    DIZAINO SISTEMA
@@ -36,6 +36,13 @@ body[data-mode=det]{
   --paper:#E4D8BC; --paper2:#D6C7A3; --ink:#1D2428; --ink2:#55605F; --stamp:#2F5F66;
   --ok:#7FB7A4; --bad:#E08C6E;
   --i0:#1B2730; --i1:#0E161C; --i2:#33454E; --i3:#E9E4D8; --i4:#5D8C91; --i5:#C6A15B;
+}
+body[data-mode=real]{
+  --bg:#131B19; --surf:#1C2724; --surf2:#25332F; --line:#33453F; --line2:#4B6159;
+  --pri:#6FAE8E; --pri-tx:#0D1613; --acc:#C6A15B; --tx:#E7E5DA; --tx2:#9DB0A8;
+  --paper:#E3DCC8; --paper2:#D4CBB2; --ink:#1A2320; --ink2:#53605A; --stamp:#2E6B4F;
+  --ok:#7FB7A4; --bad:#E08C6E;
+  --i0:#1A2522; --i1:#0D1512; --i2:#31443D; --i3:#E7E5DA; --i4:#5C9A7B; --i5:#C6A15B;
 }
 body[data-mode=hq]{
   --bg:#181D22; --surf:#22282E; --surf2:#2B3239; --line:#3A424A; --line2:#525C66;
@@ -230,6 +237,7 @@ select{appearance:none;background-image:linear-gradient(45deg,#0000 50%,currentC
 .board{background:#2A2219;background-image:var(--noise);border:1px solid var(--line);padding:22px 18px 18px;display:grid;gap:18px 14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 body[data-mode=scam] .board{background-color:#1E1A1A}
 body[data-mode=det] .board,body[data-mode=hq] .board{background-color:#1C2930}
+body[data-mode=real] .board{background-color:#1B2724}
 .case{position:relative;background:var(--paper);color:var(--ink);padding:16px 12px 10px;min-height:112px;font-size:13px;line-height:1.3;transform:rotate(var(--rot,0deg));box-shadow:0 8px 14px -10px #000}
 .case:before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--pin,#A63D40);box-shadow:0 2px 0 #0006}
 .case .no{font:600 11px var(--f-mono);letter-spacing:.12em;color:var(--ink2)}
@@ -303,6 +311,10 @@ details[open]>summary:before{content:"–"}
 .fx .fx-stamp{display:inline-block;margin-top:22px;color:#C04A4E;border:4px solid currentColor;padding:4px 18px;font:700 clamp(22px,4vw,34px) var(--f-head);letter-spacing:.18em;transform:scale(1.6) rotate(-8deg);opacity:0;transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .15s}
 .fx .fx-stamp.show{transform:scale(1) rotate(-8deg);opacity:.9}
 .fx .fx-stamp.det{color:#C6A15B}
+.fx .fx-stamp.real{color:#6FAE8E}
+.rolecard{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);background:var(--surf);margin-top:10px}
+.rolecard .sw{width:12px;height:12px;flex:none;border-radius:50%}
+.why.realby{border-left-color:var(--ok)}
 .deal{animation:deal .5s var(--ease) both}
 .deal:nth-child(2){animation-delay:.12s}.deal:nth-child(3){animation-delay:.24s}
 @keyframes deal{from{opacity:0;transform:translateY(18px) rotate(-1.5deg)}to{opacity:1;transform:none}}
@@ -402,16 +414,16 @@ details[open]>summary:before{content:"–"}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="achtoast" id="achtoast" role="status" aria-live="polite"></div>
 
-<script src="config.js?v=5"></script>
+<script src="config.js?v=6"></script>
 <script>
 window.__showErr = function(msg){ var m=document.getElementById('app'); if(m) m.innerHTML='<div class="panel" style="border-color:#E0796B"><h2>Nepavyko paleisti žaidimo</h2><p>Nufotografuok šį pranešimą ir parodyk mokytojui.</p><p class="mono small">'+String(msg).replace(/</g,'&lt;')+'</p></div>'; };
 window.addEventListener('error', function(e){ window.__showErr((e.message||'Klaida')+(e.lineno?' (eilutė '+e.lineno+')':'')); });
 </script>
-<script src="situacijos.js?v=5"></script>
-<script src="iliustracijos.js?v=5"></script>
-<script src="variklis.js?v=5"></script>
-<script src="avatarai.js?v=5"></script>
-<script src="kurejas.js?v=5"></script>
+<script src="situacijos.js?v=6"></script>
+<script src="iliustracijos.js?v=6"></script>
+<script src="variklis.js?v=6"></script>
+<script src="avatarai.js?v=6"></script>
+<script src="kurejas.js?v=6"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" async></script>
 <script>
 /* =========================================================
@@ -485,15 +497,27 @@ function initials(n){ const w=String(n||'?').replace(/[<>@"'„“]/g,'').trim()
 const ss = { get(k,d){ try{ const v=sessionStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }, set(k,v){ try{ sessionStorage.setItem(k, JSON.stringify(v)); }catch(e){} }, del(k){ try{ sessionStorage.removeItem(k); }catch(e){} } };
 const ls = { get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
 const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MODE_LBL = { scam:'Slapta operacija · mokomoji simuliacija', det:'Finansinių nusikaltimų skyrius', hq:'Tyrimų valdymo centras' };
+const MODE_LBL = { scam:'Slapta operacija · mokomoji simuliacija', real:'Oficialus pranešimas · mokomoji simuliacija', det:'Finansinių nusikaltimų skyrius', hq:'Tyrimų valdymo centras' };
 function setMode(m){
   if(document.body.dataset.mode === m) return;
   document.body.dataset.mode = m;
   $('#modelbl').textContent = MODE_LBL[m];
-  const meta = document.querySelector('meta[name=theme-color]'); if(meta) meta.content = {scam:'#141416', det:'#151E25', hq:'#181D22'}[m];
+  const meta = document.querySelector('meta[name=theme-color]'); if(meta) meta.content = {scam:'#141416', real:'#131B19', det:'#151E25', hq:'#181D22'}[m];
 }
 function opNo(n){ return 'OP-' + (S && S.code ? S.code : '0000') + '-' + pad(n,2); }
 function caseNo(n){ return 'BYLA NR. ' + pad(n); }
+// Vaidmuo rašymo fazėje: pusė mokinių rašo tikras žinutes, pusė – apgaulingas (ta pati logika kaip variklyje).
+function roleHash(t){ let h=7; t=String(t); for(let i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))%1000003; return h; }
+function myRole(){
+  const r = S && S.round; if(!r || !r.mix || !ME) return 'scam';
+  if((r.real||[]).includes(ME.id)) return 'real';
+  if((r.scam||[]).includes(ME.id)) return 'scam';
+  return roleHash(ME.id+':'+r.n)%2 ? 'real' : 'scam';
+}
+// Taškų taisyklės (serveris jas atsiunčia; jei serveris senas – numatytosios)
+const PTS0 = { spot:100, fool:200, real:100, pen:30, write:0 };
+let PTS = Object.assign({}, PTS0);
+function setPts(d){ if(d && d.pts) PTS = Object.assign({}, PTS0, d.pts); }
 function illus(sit, cap){ const svg = (window.ILLUS && ILLUS[sit]) || ''; return `<div class="ill">${svg}${cap?`<div class="cap">${cap}</div>`:''}</div>`; }
 function redact(w){ return `<span class="redact" style="width:${w}px" aria-hidden="true"></span>`; }
 
@@ -552,7 +576,18 @@ function playFx(kind, n, done){
   // Personažas perėjimo ekrane: ta pati tapatybė, keičiasi tik vaidmens atributai
   const hasAv = !!(ME && MYAV);
   const avEl = (mode)=> hasAv ? `<div class="avw fx-av">${AV.render(MYAV, {mode, tag: mode==='scam'?opNo(n):mode==='det'?tagDet():''})}</div>` : '';
-  if(kind==='toScam'){
+  if(kind==='toReal'){
+    box.innerHTML = `${avEl('neutral')}<div class="fx-l k">Gauta nauja užduotis</div><div class="fx-l big">Tikras pranešimas</div><div class="fx-l sub">${opNo(n)} · vaidmuo: tikras siuntėjas</div><div class="fx-stamp real">Oficialu</div>`;
+    fx.style.background = '#0c1311';
+    fx.className = 'fx on';
+    const off = hasAv ? 1 : 0;
+    if(hasAv) at(40, ()=>box.children[0].classList.add('show'));
+    at(80, ()=>box.children[off].classList.add('show'));
+    at(300, ()=>box.children[off+1].classList.add('show'));
+    at(650, ()=>box.children[off+2].classList.add('show'));
+    at(950, ()=>box.children[off+3].classList.add('show'));
+    at(REDUCED?900:(hasAv?2000:1750), ()=>{ fx.className='fx out'; if(done) done(); });
+  } else if(kind==='toScam'){
     box.innerHTML = `${avEl('neutral')}<div class="fx-l k">Gautas naujas užsakymas</div><div class="fx-l big">Nauja operacija</div><div class="fx-l sub">${opNo(n)} · vaidmuo: apgavikas</div><div class="fx-stamp">Slapta</div>`;
     fx.style.background = '#0d0c0e';
     fx.className = 'fx on';
@@ -564,14 +599,15 @@ function playFx(kind, n, done){
     at(950, ()=>box.children[off+3].classList.add('show'));
     at(REDUCED?900:(hasAv?2100:1750), ()=>{ fx.className='fx out'; if(done) done(); });
   } else {
-    box.innerHTML = `<div class="fx-l big">Operacija baigta</div><div class="fx-stamp">Uždaryta</div>`;
-    fx.style.background = '#0d0c0e';
+    const wasReal = myRole()==='real';
+    box.innerHTML = wasReal ? `<div class="fx-l big">Pranešimas išsiųstas</div><div class="fx-stamp real">Išsiųsta</div>` : `<div class="fx-l big">Operacija baigta</div><div class="fx-stamp">Uždaryta</div>`;
+    fx.style.background = wasReal ? '#0c1311' : '#0d0c0e';
     fx.className = 'fx on';
     at(60, ()=>box.children[0].classList.add('show'));
     at(420, ()=>box.children[1].classList.add('show'));
     at(1150, ()=>{
       setMode('det'); fx.style.background = '#0f171d';
-      box.innerHTML = `${avEl('scam')}<div class="fx-l k">Vaidmenys keičiasi</div><div class="fx-l big">Naujas vaidmuo: detektyvas</div><div class="fx-l sub">${caseNo(n)} atidaryta</div><div class="fx-stamp det">Byla</div>`;
+      box.innerHTML = `${avEl(wasReal?'neutral':'scam')}<div class="fx-l k">Vaidmenys keičiasi</div><div class="fx-l big">Naujas vaidmuo: detektyvas</div><div class="fx-l sub">${caseNo(n)} atidaryta</div><div class="fx-stamp det">Byla</div>`;
       const off = hasAv ? 1 : 0;
       if(hasAv){ box.children[0].classList.add('show'); at(260, ()=>K.morph(box.children[0], MYAV, 'det', tagDet())); }
       at(40, ()=>box.children[off].classList.add('show'));
@@ -873,7 +909,7 @@ function route(){
   if(was==='lobby' && ph!=='lobby'){ CREATOR = null; flushAv(); const m=$('#cc-modal'); if(m) m.remove(); }
   if(!$('#cc-modal')) CREATOR = null;
   const n = S.round ? S.round.n : 0;
-  if(ph==='write'){ setMode('scam'); renderWrite(); if(was!=='write') playFx('toScam', n); }
+  if(ph==='write'){ const real = myRole()==='real'; setMode(real?'real':'scam'); renderWrite(); if(was!=='write') playFx(real?'toReal':'toScam', n); }
   else if((ph==='wait'||ph==='guess') && was==='write'){
     // Perėjimas: operacija baigiasi, atsidaro byla. Turinys paruošiamas po uždanga.
     playFx('toDet', n);
@@ -893,7 +929,7 @@ function route(){
 function loadRound(cb, tries){
   const n = S.round ? S.round.n : 0;
   app.innerHTML = '<p class="muted"><span class="spin"></span> Atidaroma byla…</p>';
-  api('round', ME.id, n).then(d=>{ RD=d; setScore(d.me); cb(d); }).catch(e=>{
+  api('round', ME.id, n).then(d=>{ RD=d; setPts(d); setScore(d.me); cb(d); }).catch(e=>{
     toast(String(e)); if((tries||0)<5) setTimeout(()=>loadRound(cb,(tries||0)+1), 2000);
   });
 }
@@ -961,11 +997,11 @@ function renderJoin(){
 /* ---------- laukimas ---------- */
 function flowHtml(){
   return `<div class="flow">
-    <div><div class="k"><span class="sw" style="background:#A63D40"></span>1 · Slapta operacija</div><b>Tu – apgavikas.</b> Gauni užduotį ir per kelias minutes sukuri kuo įtikinamesnę apgaulingą žinutę.</div>
-    <div><div class="k"><span class="sw" style="background:#7d7a76"></span>2 · Žinutės perimamos</div>Tavo žinutė iškeliauja atsitiktiniam klasės draugui, o tu gauni kažkieno kito.</div>
-    <div><div class="k"><span class="sw" style="background:#5D8C91"></span>3 · Byla</div><b>Tu – detektyvas.</b> Du įrodymai: vienas tikras, kitas apgavystė. Surask ją ir pažymėk požymius.</div>
+    <div><div class="k"><span class="sw" style="background:#A63D40"></span>1 · Užduotis</div>Pusė klasės tampa <b>apgavikais</b> ir rašo apgaulingą žinutę, kita pusė – <b>tikrais siuntėjais</b> ir rašo tikrą, patikimą žinutę. Patarimų gausi kartu su užduotimi.</div>
+    <div><div class="k"><span class="sw" style="background:#7d7a76"></span>2 · Žinutės perimamos</div>Žinutės iškeliauja atsitiktiniams klasės draugams. Kas ką parašė, neatskleidžiama.</div>
+    <div><div class="k"><span class="sw" style="background:#5D8C91"></span>3 · Byla</div><b>Visi tampa detektyvais.</b> Du įrodymai: vienas tikras, kitas apgavystė. Surask apgavystę ir pažymėk požymius.</div>
   </div>
-  <div class="pts" style="margin-top:12px"><span><b>+100</b>atpažinai apgavystę</span><span><b>+100</b>tavo žinutė suklaidino</span><span><b>+20</b>pateikei žinutę</span></div>`;
+  <div class="pts" style="margin-top:12px"><span><b>+${PTS.spot}</b>atpažinai apgavystę</span><span><b>+${PTS.fool}</b>tavo apgaulinga žinutė suklaidino</span><span><b>+${PTS.real}</b>tavo tikrai žinutei patikėjo</span><span><b>−${PTS.pen}</b>tavo tikrą žinutę palaikė apgavyste</span></div>`;
 }
 function renderLobby(){
   if(!MYAV) loadMyAv();
@@ -1002,49 +1038,59 @@ function updLobby(){
 /* ---------- 1. APGAVIKO REŽIMAS: rašymas ---------- */
 function renderWrite(){
   const r = S.round, sit = r.sit, Sx = SITS[sit], C = CHANNELS[Sx.ch];
+  const real = myRole()==='real', PH = real ? Object.assign({}, Sx.ph, Sx.realPh||{}) : Sx.ph;
   const dk = 'apg-draft-'+S.gameId+'-'+r.n;
   draft = ss.get(dk, null) || {sender:'', subject:'', text:'', link:'', tactics:[]};
   lastSent = ss.get(dk+'-sent', '');
   app.innerHTML = `<div class="stack">
     <div class="headrow">
-      <div><div class="kicker">${opNo(r.n)} · ${esc(C.app)}</div><h1 style="margin-top:6px">${esc(Sx.t)}</h1></div>
-      <div><div class="kicker">Iki operacijos pabaigos</div><div class="timer-big" id="bigtime">—</div></div>
+      <div><div class="kicker">${opNo(r.n)} · ${esc(C.app)} · ${real?'tikra žinutė':'apgaulinga žinutė'}</div><h1 style="margin-top:6px">${esc(Sx.t)}</h1></div>
+      <div><div class="kicker">Iki užduoties pabaigos</div><div class="timer-big" id="bigtime">—</div></div>
     </div>
     <div class="cols c-w">
       <div class="stack">
         <div class="doc reveal"><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>
-          <span class="stamp stamp-abs land">Slapta</span>
-          <div class="kicker" style="margin-bottom:10px">Operacijos aprašas</div>
-          ${illus(sit, `<span>${opNo(r.n)}</span><span>Žvalgybos nuotrauka</span>`)}
-          <dl style="margin:14px 0 0">
+          <span class="stamp stamp-abs land ${real?'ok':''}">${real?'Oficialu':'Slapta'}</span>
+          <div class="kicker" style="margin-bottom:10px">${real?'Užduoties aprašas':'Operacijos aprašas'}</div>
+          ${illus(sit, `<span>${opNo(r.n)}</span><span>${real?'Situacija':'Žvalgybos nuotrauka'}</span>`)}
+          ${real ? `<dl style="margin:14px 0 0">
+            <div class="field-row"><dt>Situacija</dt><dd>${esc(Sx.story)}</dd></div>
+            <div class="field-row"><dt>Tavo vaidmuo</dt><dd><b>Tikras siuntėjas.</b> Šį kartą tu rašai <b>tikrą</b> žinutę.</dd></div>
+            <div class="field-row"><dt>Užduotis</dt><dd><b>${esc(Sx.realRole)}</b></dd></div>
+            <div class="field-row"><dt>Tikslas</dt><dd>Kad detektyvas tavo žinutę palaikytų tikra: <b>+${PTS.real}</b> tšk. Jei ją palaikys apgavyste: <b>−${PTS.pen}</b> tšk.</dd></div>
+          </dl>` : `<dl style="margin:14px 0 0">
             <div class="field-row"><dt>Taikinys</dt><dd>${esc(Sx.story)}</dd></div>
             <div class="field-row"><dt>Užduotis</dt><dd><b>${esc(Sx.role)}</b></dd></div>
             <div class="field-row"><dt>Žvalgyba</dt><dd>${esc(Sx.who)}</dd></div>
+            ${r.mix?`<div class="field-row"><dt>Tikslas</dt><dd>Detektyvas tavo žinutę lygins su klasės draugo parašyta tikra žinute. Jei apgausi: <b>+${PTS.fool}</b> tšk.</dd></div>`:''}
             <div class="field-row"><dt>Šaltinis</dt><dd>${redact(120)} ${redact(54)} <span class="small muted">(įslaptinta)</span></dd></div>
-          </dl>
+          </dl>`}
         </div>
         <div class="panel reveal" style="animation-delay:.08s">
           <div class="panel-h">${ic('pen')}<b>Žinutės kūrimas</b><span class="spacer"></span><span id="w-live" class="row" style="gap:6px"><span class="blink"></span>Juodraštis</span></div>
-          <label class="fld"><span>${esc(C.senderLabel)}</span><input type="text" id="w-sender" maxlength="60" placeholder="${esc(Sx.ph.sender||'')}"></label>
-          ${Sx.ch==='email'?`<label class="fld"><span>Laiško tema</span><input type="text" id="w-subject" maxlength="120" placeholder="${esc(Sx.ph.subject||'')}"></label>`:''}
-          <label class="fld"><span>Žinutės tekstas <em class="mono" id="w-cnt" style="font-style:normal"></em></span><textarea id="w-text" maxlength="800" placeholder="${esc(Sx.ph.text||'')}"></textarea></label>
-          <label class="fld"><span>Nuoroda (nebūtina, išgalvota)</span><input type="text" id="w-link" maxlength="120" placeholder="${esc(Sx.ph.link||'')}"></label>
-          <div class="fld"><span class="kicker" style="display:block;margin-bottom:8px">Kokius manipuliacijos būdus naudoji? <span style="text-transform:none;letter-spacing:0">Detektyvas tai pamatys po išvados.</span></span>
-            <div class="chips" id="w-tacs">${Object.keys(TACTICS).sort((a,b)=>(Sx.tac.includes(b)?1:0)-(Sx.tac.includes(a)?1:0)).map(k=>`<button type="button" class="chip" data-k="${k}" aria-pressed="false"><span class="box">${ic('check')}</span>${esc(TACTICS[k])}</button>`).join('')}</div></div>
+          <label class="fld"><span>${esc(C.senderLabel)}</span><input type="text" id="w-sender" maxlength="60" placeholder="${esc(PH.sender||'')}"></label>
+          ${Sx.ch==='email'?`<label class="fld"><span>Laiško tema</span><input type="text" id="w-subject" maxlength="120" placeholder="${esc(PH.subject||'')}"></label>`:''}
+          <label class="fld"><span>Žinutės tekstas <em class="mono" id="w-cnt" style="font-style:normal"></em></span><textarea id="w-text" maxlength="800" placeholder="${esc(PH.text||'')}"></textarea></label>
+          <label class="fld"><span>Nuoroda (nebūtina, išgalvota)</span><input type="text" id="w-link" maxlength="120" placeholder="${esc(PH.link||'')}"></label>
+          ${real?'':`<div class="fld"><span class="kicker" style="display:block;margin-bottom:8px">Kokius manipuliacijos būdus naudoji? <span style="text-transform:none;letter-spacing:0">Detektyvas tai pamatys po išvados.</span></span>
+            <div class="chips" id="w-tacs">${Object.keys(TACTICS).sort((a,b)=>(Sx.tac.includes(b)?1:0)-(Sx.tac.includes(a)?1:0)).map(k=>`<button type="button" class="chip" data-k="${k}" aria-pressed="false"><span class="box">${ic('check')}</span>${esc(TACTICS[k])}</button>`).join('')}</div></div>`}
           <div class="row" style="margin-top:6px"><button class="btn pri lg" id="w-send">${ic('send')} Pateikti žinutę</button><span class="small" id="w-status" aria-live="polite"></span></div>
           <p class="small muted" style="margin:12px 0 0">Juodraštis išsaugomas automatiškai ir pateikiamas, kai baigiasi laikas. Taisyti gali iki pabaigos.</p>
         </div>
       </div>
       <div class="stack sticky-col">
         ${MYAV?`<div class="doc reveal agent" style="padding:12px 14px"><div class="row" style="gap:14px;flex-wrap:nowrap">
-          <div style="width:96px;flex:none">${K.box(MYAV, {mode:'scam', anim:true, tag:opNo(r.n), label:'Tavo personažas apgaviko vaidmenyje'})}</div>
-          <div style="min-width:0"><div class="kicker">Agento kortelė</div><div class="disp" style="font-size:22px;text-transform:uppercase;margin:4px 0;word-break:break-word">${esc(ME.name)}</div><div class="small muted">Vaidmuo: apgavikas · ${opNo(r.n)}</div><div class="small muted">Tapatybė: ${redact(64)}</div></div></div></div>`:''}
-        <div class="reveal" style="animation-delay:.12s"><div class="kicker" style="margin-bottom:8px">${ic('eye')} Taip žinutę matys taikinys</div><div id="w-prev"></div></div>
+          <div style="width:96px;flex:none">${K.box(MYAV, {mode:real?'neutral':'scam', anim:true, tag:real?'':opNo(r.n), label:real?'Tavo personažas tikro siuntėjo vaidmenyje':'Tavo personažas apgaviko vaidmenyje'})}</div>
+          <div style="min-width:0"><div class="kicker">${real?'Siuntėjo kortelė':'Agento kortelė'}</div><div class="disp" style="font-size:22px;text-transform:uppercase;margin:4px 0;word-break:break-word">${esc(ME.name)}</div><div class="small muted">Vaidmuo: ${real?'tikras siuntėjas':'apgavikas'} · ${opNo(r.n)}</div>${real?'':`<div class="small muted">Tapatybė: ${redact(64)}</div>`}</div></div></div>`:''}
+        <div class="reveal" style="animation-delay:.12s"><div class="kicker" style="margin-bottom:8px">${ic('eye')} Taip žinutę matys gavėjas</div><div id="w-prev"></div></div>
         <div class="doc reveal" style="animation-delay:.18s;padding:18px 20px">
-          <div class="row" style="margin-bottom:8px"><span class="kicker">Metodų archyvas</span><span class="spacer"></span><span class="stamp" style="font-size:13px;border-width:2px">Konfidencialu</span></div>
-          <ul style="margin:0;padding-left:18px">${Sx.make.map(t=>`<li style="margin:5px 0">${esc(t)}</li>`).join('')}</ul>
+          ${real ? `<div class="row" style="margin-bottom:8px"><span class="kicker">Ką parašyti tikroje žinutėje</span><span class="spacer"></span><span class="stamp ok" style="font-size:13px;border-width:2px">Patikima</span></div>
+          <ul style="margin:0;padding-left:18px">${(Sx.realMake||[]).map(t=>`<li style="margin:5px 0">${esc(t)}</li>`).join('')}</ul>
+          <p class="small" style="margin:10px 0 0"><b>Patarimas:</b> rašyk savais žodžiais ir nekopijuok pavyzdžių. Apgavikai irgi stengiasi atrodyti tikri, todėl detektyvui padės aiškumas ir saugūs žingsniai tavo žinutėje.</p>`
+          : `<div class="row" style="margin-bottom:8px"><span class="kicker">Metodų archyvas</span><span class="spacer"></span><span class="stamp" style="font-size:13px;border-width:2px">Konfidencialu</span></div>
+          <ul style="margin:0;padding-left:18px">${Sx.make.map(t=>`<li style="margin:5px 0">${esc(t)}</li>`).join('')}</ul>`}
         </div>
-        <p class="note-line">${ic('alert')}<span>Mokomoji simuliacija: tikslas – suprasti, kaip veikia sukčiai. Nenaudok tikrų žmonių vardų, numerių ar veikiančių nuorodų. Žinutes mato mokytojas.</span></p>
+        <p class="note-line">${ic('alert')}<span>Mokomoji simuliacija: tikslas – suprasti, kaip veikia sukčiai${real?' ir kaip atrodo patikimi pranešimai':''}. Nenaudok tikrų žmonių vardų, numerių ar veikiančių nuorodų. Žinutes mato mokytojas.</span></p>
         <p class="small muted" style="margin:0">Mokymosi tikslas: ${esc(Sx.goal)}</p>
       </div>
     </div></div>`;
@@ -1075,7 +1121,7 @@ function submitDraft(auto, silent){
   if(!String(draft.text||'').trim()){ if(!auto) toast('Parašyk žinutės tekstą.'); return; }
   const r = S.round, dk = 'apg-draft-'+S.gameId+'-'+r.n, snap = JSON.stringify(draft);
   sending = true; const b=$('#w-send'); if(b) b.disabled=true;
-  api('submit', ME.id, r.n, draft).then(res=>{
+  api('submit', ME.id, r.n, myRole()==='real' ? Object.assign({}, draft, {tactics:[]}) : draft).then(res=>{
     sending=false; if(b) b.disabled=false;
     if(res.error){ toast(res.error); return; }
     lastSent = snap; ss.set(dk+'-sent', snap); status();
@@ -1121,7 +1167,7 @@ function renderGuessOrResult(d){
       <div style="display:grid;gap:18px;grid-template-columns:minmax(0,1fr)" class="brief-grid">
         <div style="max-width:300px">${illus(sit, `<span>Įvykio vieta</span><span>${pad(d.n)}</span>`)}</div>
         <div><div class="kicker" style="margin-bottom:6px">Aplinkybės</div><p>${esc(Sx.story)}</p>
-          <p style="margin:0"><b>Viena žinutė tikra, kita – apgavystė.</b> Pažymėk įtartiną įrodymą, užsirašyk pastebėtus požymius ir pateik išvadą.</p></div>
+          <p style="margin:0"><b>Viena žinutė tikra, kita – apgavystė.</b> Abi galėjo parašyti tavo klasės draugai. Pažymėk įtartiną įrodymą, užsirašyk pastebėtus požymius ir pateik išvadą.</p></div>
       </div>
     </div>
     <div class="evid-row with-notes">
@@ -1218,7 +1264,7 @@ function ledgerHtml(d, A){
   const sx = r.correct ? Math.max(0, (r.hits||[]).length*15 - (r.wrong||[]).length*5) : 0;
   const p = profile();
   return `<table class="ledger" id="ledger">
-    <tr><td>Išvada ${res.correct?'teisinga':res.pick===null?'nepateikta':'klaidinga'}</td><td class="n">${res.correct?'+100 tšk.':'0 tšk.'}</td></tr>
+    <tr><td>Išvada ${res.correct?'teisinga':res.pick===null?'nepateikta':'klaidinga'}</td><td class="n">${res.correct?'+'+PTS.spot+' tšk.':'0 tšk.'}</td></tr>
     <tr><td>Pastebėti požymiai (${(r.hits||[]).length} tikri${(r.wrong||[]).length?', '+(r.wrong||[]).length+' klaidingi':''})</td><td class="n">+${sx} XP</td></tr>
     <tr><td>Saugus reagavimo būdas</td><td class="n">${r.safe===true?'+25 XP':r.safe===false?'0 XP':'—'}</td></tr>
     <tr class="sum"><td>Tyrėjo patirtis šioje byloje</td><td class="n">${xpOf(r)} XP</td></tr>
@@ -1266,6 +1312,7 @@ function resultHtml(d){
       ${res.pick===i?`<div class="small mono muted">← tavo išvada</div>`:''}
       ${phone(A.sit, msgOf(A.sit,o))}
       ${isScam ? `<div class="why scam"><b class="row" style="gap:8px">${res.author?K.mini(avOf(null,res.author),{mode:'scam'})+' Autorius: '+esc(res.author):'Archyvinis pavyzdys'}</b>${A.declared.length?`<div class="chips" style="margin-top:8px">${tacChips(A.declared, A.hits)}</div>`:'<div class="small muted" style="margin-top:4px">Autorius manipuliacijos būdų nenurodė.</div>'}</div>`
+               : res.rauthor ? `<div class="why realby"><b class="row" style="gap:8px">${K.mini(avOf(null,res.rauthor))} Tikrą žinutę parašė: ${esc(res.rauthor)}</b><div class="small" style="margin-top:6px">Ką turi patikima žinutė:</div><ul class="small" style="margin:4px 0 0;padding-left:18px">${(Sx.realMake||[]).map(t=>`<li style="margin:3px 0">${esc(t)}</li>`).join('')}</ul></div>`
                : `<div class="why"><b>Kodėl tai tikra žinutė?</b><br>${esc(legit.why||'')}</div>`}
     </div>`; }).join('')}</div>`;
 }
@@ -1282,19 +1329,27 @@ function renderResult(d){
 /* ---------- 3. aptarimas ---------- */
 function mineHtml(d){
   const sit = S.round ? S.round.sit : d.sit;
-  const head = `<div class="panel-h">${ic('mask')}<b>Tavo operacijos ataskaita</b><span class="spacer"></span>${opNo(d.n)}</div>`;
+  const head = `<div class="panel-h">${ic('mask')}<b>${d.mine&&d.mine.kind==='real'?'Tavo žinutės ataskaita':'Tavo operacijos ataskaita'}</b><span class="spacer"></span>${opNo(d.n)}</div>`;
   if(!d.mine || !String(d.mine.text||'').trim()) return `<div class="panel">${head}<p style="margin:0">Šioje operacijoje žinutės nepateikei.</p></div>`;
   if(d.mine.rejected) return `<div class="panel">${head}<p style="margin:0">Mokytojas tavo žinutę sustabdė, todėl ji taškų neatnešė.</p></div>`;
-  const rs = d.mineRes||[];
-  const lines = rs.length ? rs.map(x=>`<div class="evline" style="align-items:center">${K.mini(avOf(null,x.receiver),{mode:'det'})}${x.fooled?`<span><b>${esc(x.receiver)}</b> patikėjo tavo žinute. <span class="mono">+100</span></span>`:x.answered?`<span><b>${esc(x.receiver)}</b> atpažino apgavystę.</span>`:`<span><b>${esc(x.receiver)}</b> nespėjo pateikti išvados.</span>`}</div>`).join('') : '<p class="small muted">Tavo žinutės šįkart niekas negavo.</p>';
-  return `<div class="panel">${head}<div class="cols c-2" style="gap:18px"><div>${phone(sit, d.mine)}</div><div>${lines}
-    <p class="small muted" style="margin-top:12px">Jei kas nors patikėjo, pagalvok: kuris tavo žinutės triukas suveikė ir kaip jį atpažinti tikrame gyvenime?</p></div></div></div>`;
+  const rs = d.mineRes||[], real = d.mine.kind==='real';
+  const line = x => {
+    const who = `<b>${esc(x.receiver)}</b>`;
+    if(!x.answered) return `<span>${who} nespėjo pateikti išvados.</span>`;
+    if(real) return x.trusted ? `<span>${who} patikėjo tavo tikra žinute. <span class="mono">+${PTS.real}</span></span>` : `<span>${who} tavo tikrą žinutę palaikė apgavyste. <span class="mono">−${PTS.pen}</span></span>`;
+    return x.fooled ? `<span>${who} patikėjo tavo apgaulinga žinute. <span class="mono">+${PTS.fool}</span></span>` : `<span>${who} atpažino apgavystę. <span class="mono">0</span></span>`;
+  };
+  const lines = rs.length ? rs.map(x=>`<div class="evline" style="align-items:center">${K.mini(avOf(null,x.receiver),{mode:'det'})}${line(x)}</div>`).join('') : '<p class="small muted">Tavo žinutės šįkart niekas negavo.</p>';
+  const tip = real ? (rs.some(x=>x.doubted) ? 'Kai kas tavo tikrą žinutę palaikė apgavyste. Pagalvok, kas joje galėjo atrodyti įtartina. Tikros įmonės rašo aiškiai, konkrečiai ir nesiunčia įtartinų nuorodų.' : 'Puiku! Pagalvok, kas padėjo detektyvams tavo žinute patikėti: aiškumas, konkreti informacija ir saugūs žingsniai.')
+    : 'Jei kas nors patikėjo, pagalvok: kuris tavo žinutės triukas suveikė ir kaip jį atpažinti tikrame gyvenime?';
+  return `<div class="panel">${head}<div class="small muted" style="margin:-4px 0 10px">Tavo vaidmuo: <b>${real?'tikras siuntėjas':'apgavikas'}</b></div><div class="cols c-2" style="gap:18px"><div>${phone(sit, d.mine)}</div><div>${lines}
+    <p class="small muted" style="margin-top:12px">${tip}</p></div></div></div>`;
 }
 function topHtml(d, n){
   const me = d.me;
   return `<div class="panel"><div class="panel-h">${ic('medal')}<b>Skyriaus lenta</b></div><table class="tbl"><thead><tr><th>#</th><th>Detektyvas</th><th class="n">Taškai</th></tr></thead><tbody>
     ${(d.top||[]).slice(0,n).map(x=>`<tr class="${me&&x.name===me.name?'me':''}"><td class="mono">${x.rank}</td><td><span class="row" style="gap:8px;flex-wrap:nowrap">${K.mini(avOf(null,x.name))}<span>${esc(x.name)}</span></span></td><td class="n"><b>${x.score}</b></td></tr>`).join('')}
-    </tbody></table>${me?`<p class="small" style="margin:12px 0 0">Tavo vieta: <b>${me.rank}</b> iš ${d.count} · <b>${me.score}</b> tšk. · atpažinai ${me.correct} iš ${me.got}, suklaidinai ${kart(me.fooled)}</p>`:''}</div>`;
+    </tbody></table>${me?`<p class="small" style="margin:12px 0 0">Tavo vieta: <b>${me.rank}</b> iš ${d.count} · <b>${me.score}</b> tšk. · atpažinai ${me.correct} iš ${me.got}, suklaidinai ${kart(me.fooled)}${me.trusted||me.doubted?`, tikromis žinutėmis patikėjo ${kart(me.trusted||0)}`:''}</p>`:''}</div>`;
 }
 function renderReview(d){
   const sit = d.sit!==undefined ? d.sit : S.round.sit;
@@ -1458,7 +1513,7 @@ function renderTeacher(){
   const keepScroll = window.scrollY;
   const openD = $$('details[open][data-d]').map(x=>x.dataset.d);
   const active = document.activeElement && document.activeElement.id;
-  const subs = c ? c.subs.slice().sort((a,b)=>b.fooled.length-a.fooled.length) : [];
+  const subs = c ? c.subs.slice().sort((a,b)=>((a.kind==='real')-(b.kind==='real')) || b.fooled.length-a.fooled.length || (b.doubted||[]).length-(a.doubted||[]).length) : [];
   const sitIdx = r ? r.sit : null;
   const pl = T.players;
   const showFooled = ph==='review'||ph==='end';
@@ -1466,13 +1521,16 @@ function renderTeacher(){
 
   // --- kairė juosta: prisijungimas, detektyvai, valdymas
   const submitted = new Set(subs.filter(x=>String(x.text||'').trim()).map(x=>x.author));
+  const roleMap = {}; ((c&&c.roles)||[]).forEach(x=>roleMap[x.id]=x.role);
+  const nReal = ((c&&c.roles)||[]).filter(x=>x.role==='real').length, nScam = ((c&&c.roles)||[]).length - nReal;
   const waiting = new Set(c ? c.waiting : []);
   const roster = pl.length ? `<ul class="roster">${pl.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'lt')).map(x=>{
       let st = `<span class="st">${x.correct}/${x.got}</span>`;
+      const role = roleMap[x.id];
       if(ph==='write') st = submitted.has(x.name) ? `<span class="st done">${ic('check')} pateikė</span>` : `<span class="st">${ic('pen')} rašo</span>`;
       else if(ph==='guess') st = waiting.has(x.name) ? `<span class="st">${ic('search')} tiria</span>` : `<span class="st done">${ic('check')} išvada</span>`;
       if(ph==='lobby' && T.roster){ const rr=T.roster.find(y=>y.id===x.id); st = rr&&rr.ready ? `<span class="st done">${ic('check')} pasiruošė</span>` : `<span class="st">${ic('pen')} kuria</span>`; }
-      return `<li>${K.mini(tAv(x.id,x.name), {mode: ph==='write'?'scam':(ph==='guess'||ph==='wait')?'det':'neutral'})}<span>${esc(x.name)}</span>${st}</li>`; }).join('')}</ul>`
+      return `<li>${K.mini(tAv(x.id,x.name), {mode: ph==='write'?(role==='real'?'neutral':'scam'):(ph==='guess'||ph==='wait')?'det':'neutral'})}<span>${esc(x.name)}${ph==='write'&&role?` <span class="tagl ${role==='real'?'ok':'bad'}" style="font-size:11px">${role==='real'?'tikra':'apgavystė'}</span>`:''}</span>${st}</li>`; }).join('')}</ul>`
     : '<p class="small muted" style="margin:0">Kol kas niekas neprisijungė. Parodyk mokiniams QR kodą.</p>';
 
   const aside = `<aside class="stack no-print">
@@ -1497,7 +1555,7 @@ function renderTeacher(){
       <label class="fld" style="width:120px;margin:0"><span>Tyrimas</span><select id="t-g">${[30,45,60,90,120].map(v=>`<option value="${v}" ${v===tSel.g?'selected':''}>${v<60?v+' s':(v/60)+' min.'}</option>`).join('')}</select></label>
       <button class="btn pri lg" id="t-start">${ic('play')} Pradėti bylą</button></div>`;
   } else if(ph==='write'){
-    control = `<div class="row"><button class="btn acc" id="t-endw">${ic('skip')} Baigti operaciją (po 5 s)</button><span class="small muted">Pateikė ${submitted.size} iš ${pl.length}</span></div>`;
+    control = `<div class="row"><button class="btn acc" id="t-endw">${ic('skip')} Baigti operaciją (po 5 s)</button><span class="small muted">Pateikė ${submitted.size} iš ${pl.length}${r&&r.mix?` · apgavikų ${nScam}, tikrų siuntėjų ${nReal}`:''}</span></div>`;
   } else if(ph==='guess'){
     control = `<div class="row"><button class="btn acc" id="t-endg">${ic('skip')} Baigti tyrimą dabar</button><span class="small muted">Išvadas pateikė ${c?c.answered:0} iš ${c?c.assigned:0}</span></div>`;
   } else {
@@ -1521,9 +1579,11 @@ function renderTeacher(){
 
   // --- perimtos žinutės
   const subsHtml = c ? `<div class="panel"><div class="panel-h">${ic('eye')}<b>${showFooled?'Perimtos žinutės ir rezultatai':'Perimtos žinutės'}</b><span class="spacer"></span>${subs.length}</div>
-    <p class="small muted">${ph==='write'?'Žinutes matai tik tu. Netinkamą žinutę sustabdyk – jos gavėjas gaus archyvinį pavyzdį.':showFooled?'Viršuje – žinutės, kurios suklaidino daugiausia. Jas verta aptarti su klase.':''}</p>
+    <p class="small muted">${ph==='write'?'Žinutes matai tik tu. Netinkamą žinutę sustabdyk – jos gavėjas gaus paruoštą pavyzdį.':showFooled?'Viršuje – apgaulingos žinutės, kurios suklaidino daugiausia, toliau – tikros žinutės. Verta aptarti ir tas tikras žinutes, kurias mokiniai palaikė apgavyste.':''}</p>
     ${subs.length?subs.map(m=>`<div class="intercept ${m.rejected?'rej':''}">
-      <div class="row" style="gap:8px">${K.mini(tAv(m.aid,m.author),{mode:'scam'})}<b>${esc(m.author)}</b>${m.rejected?`<span class="tagl dim">${ic('stop')} sustabdyta</span>`:''}${showFooled&&!m.rejected?(m.fooled.length?`<span class="tagl bad">${ic('alert')} suklaidino: ${m.fooled.map(esc).join(', ')}</span>`:'')+(m.spotted.length?`<span class="tagl ok">${ic('check')} atpažino: ${m.spotted.map(esc).join(', ')}</span>`:''):''}<span class="spacer"></span>
+      <div class="row" style="gap:8px">${K.mini(tAv(m.aid,m.author),{mode:m.kind==='real'?'neutral':'scam'})}<b>${esc(m.author)}</b>${r&&r.mix?`<span class="tagl ${m.kind==='real'?'ok':'bad'}">${m.kind==='real'?'tikra žinutė':'apgavystė'}</span>`:''}${m.rejected?`<span class="tagl dim">${ic('stop')} sustabdyta</span>`:''}${showFooled&&!m.rejected?(m.kind==='real'
+          ? ((m.trusted||[]).length?`<span class="tagl ok">${ic('check')} patikėjo: ${m.trusted.map(esc).join(', ')}</span>`:'')+((m.doubted||[]).length?`<span class="tagl bad">${ic('alert')} palaikė apgavyste: ${m.doubted.map(esc).join(', ')}</span>`:'')
+          : (m.fooled.length?`<span class="tagl bad">${ic('alert')} suklaidino: ${m.fooled.map(esc).join(', ')}</span>`:'')+(m.spotted.length?`<span class="tagl ok">${ic('check')} atpažino: ${m.spotted.map(esc).join(', ')}</span>`:'')):''}<span class="spacer"></span>
         <button class="btn sm ghost" data-rej="${esc(m.aid)}" data-f="${m.rejected?0:1}">${m.rejected?'Grąžinti':'Sustabdyti'}</button></div>
       <div class="small muted mono">${esc(m.sender)}${m.subject?' · '+esc(m.subject):''}</div>
       <div class="txt">${esc(m.text)}${m.link?'\n'+esc(m.link):''}</div>
@@ -1538,12 +1598,13 @@ function renderTeacher(){
         <div><div class="kicker" style="margin-bottom:6px">Kaip atpažinti</div><ul class="small" style="margin:0 0 12px;padding-left:18px">${SITS[sitIdx].spot.map(t=>`<li style="margin:4px 0">${esc(t)}</li>`).join('')}</ul>
           <div class="kicker" style="margin-bottom:6px">Kaip sukčiai tai daro</div><ul class="small" style="margin:0;padding-left:18px">${SITS[sitIdx].make.map(t=>`<li style="margin:4px 0">${esc(t)}</li>`).join('')}</ul></div>
       </div>
-      ${showFooled?`<div class="kicker" style="margin:16px 0 8px">Tikros žinutės šioje byloje</div><div class="cols c-2">${SITS[sitIdx].legit.map(l=>`<div>${phone(sitIdx,l)}<div class="why" style="margin-top:8px">${esc(l.why)}</div></div>`).join('')}</div>`:''}
+      ${showFooled?`<div class="kicker" style="margin:16px 0 8px">Paruošti tikrų žinučių pavyzdžiai</div><div class="cols c-2">${SITS[sitIdx].legit.map(l=>`<div>${phone(sitIdx,l)}<div class="why" style="margin-top:8px">${esc(l.why)}</div></div>`).join('')}</div>`:''}
     </details>` : '';
 
   // --- suvestinės
   const board = `<div class="panel"><div class="panel-h">${ic('medal')}<b>Mokinių rezultatų suvestinė</b></div>${pl.length?`<table class="tbl"><thead><tr><th>#</th><th>Detektyvas</th><th class="n">Taškai</th><th class="n">Atpažino</th><th class="n">Suklaidino</th></tr></thead><tbody>
-    ${pl.map(x=>`<tr><td class="mono">${x.rank}</td><td><span class="row" style="gap:8px;flex-wrap:nowrap">${K.mini(tAv(x.id,x.name))}<span>${esc(x.name)}</span></span></td><td class="n"><b>${x.score}</b></td><td class="n">${x.correct}/${x.got}</td><td class="n">${x.fooled}</td></tr>`).join('')}</tbody></table>`:'<p class="muted small" style="margin:0">Duomenų dar nėra.</p>'}</div>`;
+    ${pl.map(x=>`<tr><td class="mono">${x.rank}</td><td><span class="row" style="gap:8px;flex-wrap:nowrap">${K.mini(tAv(x.id,x.name))}<span>${esc(x.name)}</span></span></td><td class="n"><b>${x.score}</b></td><td class="n">${x.correct}/${x.got}</td><td class="n">${x.fooled}</td></tr>`).join('')}</tbody></table>`:'<p class="muted small" style="margin:0">Duomenų dar nėra.</p>'}
+    <p class="small muted" style="margin:10px 0 0">Taškai: detektyvui +${(T.pts||PTS0).spot} už atpažintą apgavystę; apgavikui +${(T.pts||PTS0).fool}, jei suklaidino; tikros žinutės autoriui +${(T.pts||PTS0).real}, jei patikėjo, ir −${(T.pts||PTS0).pen}, jei palaikė apgavyste.</p></div>`;
   const maxF = Math.max(1, ...tstats.map(x=>x.fooled));
   const tacPanel = `<div class="panel"><div class="panel-h">${ic('alert')}<b>Dažniausiai nepastebėti požymiai</b></div>${tstats.length?tstats.slice(0,7).map(x=>`<div class="hbar"><span>${esc(TACTICS[x.t])}</span><i style="width:${Math.round(x.fooled/maxF*100)}%"></i><span class="n">${x.fooled}</span></div>`).join('')+'<p class="small muted" style="margin:10px 0 0">Kiek kartų žinutė su šiuo manipuliacijos būdu suklaidino detektyvą (pagal autorių pažymėtus būdus).</p>':'<p class="small muted" style="margin:0">Atsiras po pirmos bylos aptarimo.</p>'}</div>`;
 

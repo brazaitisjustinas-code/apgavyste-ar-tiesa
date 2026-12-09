@@ -2,11 +2,11 @@
 
 Žaidimas apie finansines apgavystes 9–12 klasių mokiniams. 10 situacijų, kiekviena apie 4 minutes:
 
-1. **Rašymas (3 min.).** Kiekvienas mokinys tampa sukčiumi ir parašo apgaulingą žinutę pagal situaciją. Šalia – patarimai „Kaip sukčiai tai daro“.
-2. **Spėjimas (1 min.).** Žinutė iškeliauja atsitiktiniam klasės draugui. Kiekvienas mokinys gauna kito žaidėjo apgaulingą žinutę ir tikrą žinutę ta pačia tema ir turi atpažinti apgavystę. Šalia – patarimai „Ką patikrinti“.
+1. **Rašymas (3 min.).** Pusė mokinių tampa apgavikais ir rašo apgaulingą žinutę, kita pusė – tikrais siuntėjais ir rašo tikrą žinutę. Abiem rodomi patarimai, ką parašyti. Vaidmenys keičiasi kas raundą (kas rečiau rašė tikras žinutes, tas pirmas jas gauna). Kai mokinių nelyginis skaičius, apgavikų būna vienu daugiau.
+2. **Spėjimas (1 min.).** Kiekvienas mokinys gauna vieną klasės draugo apgaulingą ir vieną klasės draugo tikrą žinutę (ne savo) ir turi atpažinti apgavystę. Jei tinkamos draugo žinutės nėra, naudojamas paruoštas pavyzdys. Šalia – patarimai „Ką patikrinti“.
 3. **Aptarimas.** Mokinys mato, kuri žinutė buvo tikra ir kodėl, kas parašė apgavystę ir kokius triukus naudojo, ar jo paties žinutė ką nors apgavo. Mokytojo skyde – žinutės, kurios apgavo daugiausia.
 
-Taškai: +100 už atpažintą apgavystę, +100 kai tavo žinutė apgavo kitą žaidėją, +20 už parašytą žinutę.
+Taškai (už kiekvieną detektyvą, gavusį tavo žinutę): detektyvui +100 už atpažintą apgavystę; apgavikui +200, jei apgavo, 0, jei atpažino; tikros žinutės autoriui +100, jei jo žinutę palaikė tikra, −30, jei palaikė apgavyste. Taškus galima keisti Code.gs viršuje.
 
 Žaidimas turi savo atskirą svetainę (repozitorija `apgavyste-ar-tiesa`, GitHub Pages iš `main` šakos):
 `https://brazaitisjustinas-code.github.io/apgavyste-ar-tiesa/`

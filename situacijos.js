@@ -28,8 +28,8 @@ window.CHANNELS = {
   sms:    { name: 'SMS žinutė',      app: 'Žinutės',     senderLabel: 'Siuntėjo vardas ar numeris' },
   email:  { name: 'el. laiškas',     app: 'El. paštas',  senderLabel: 'Siuntėjas (vardas ir el. pašto adresas)' },
   chat:   { name: 'žinutė pokalbių programėlėje', app: 'Pokalbiai', senderLabel: 'Siuntėjo vardas' },
-  market: { name: 'žinutė „Vinted“ pokalbyje', app: 'Vinted',   senderLabel: 'Pirkėjo slapyvardis' },
-  insta:  { name: 'žinutė „Instagram“', app: 'Instagram',    senderLabel: 'Paskyros vardas' },
+  market: { name: 'žinutė „Spintos“ pokalbyje', app: 'Spinta',   senderLabel: 'Pirkėjo slapyvardis' },
+  insta:  { name: 'žinutė „Kadro“ programėlėje', app: 'Kadras',    senderLabel: 'Paskyros vardas' },
   post:   { name: 'įrašas socialiniame tinkle', app: 'Socialinis tinklas', senderLabel: 'Puslapio ar autoriaus vardas' }
 };
 
@@ -49,7 +49,7 @@ window.SITS = [
     realMake: [
       'Siuntėjas – „GintaroBank“, kaip tikro banko žinutėse.',
       'Konkrečiai parašyk, kas nutiko: data, laikas, suma ar įrenginys.',
-      'Nesiųsk nuorodos ir neprašyk slaptažodžių, PIN ar „Smart-ID“ kodų.',
+      'Nesiųsk nuorodos ir neprašyk slaptažodžių, PIN ar patvirtinimo kodų.',
       'Pasiūlyk saugų kelią: banko programėlę arba numerį nuo kortelės. Gali priminti, kad bankas niekada neprašo kodų.'
     ],
     realPh: { text: 'Gintaro bankas: 12-09 20:15 …', link: 'geriau palik tuščią' },
@@ -63,13 +63,13 @@ window.SITS = [
       'Rašyk be klaidų, ramiu banko tonu: šiandien sukčiai tekstus rašo su dirbtiniu intelektu.'
     ],
     spot: [
-      'Bankas niekada neprašo slaptažodžio, PIN ar „Smart-ID“ kodų žinute, laišku ar telefonu.',
+      'Bankas niekada neprašo slaptažodžio, PIN ar patvirtinimo kodų žinute, laišku ar telefonu.',
       'Nespausk nuorodų žinutėse: pats(-i) atsidaryk banko programėlę ar svetainę.',
       'Skuba ir grasinimas uždaryti sąskaitą yra pavojaus ženklai.',
       'Abejoji? Skambink numeriu, nurodytu kortelės gale, o ne žinutėje.'
     ],
     legit: [
-      { sender: 'GintaroBank', text: 'Gintaro bankas: 12-07 21:14 užfiksuotas bandymas prisijungti prie jūsų interneto banko iš naujo įrenginio (Windows, Ryga). Jei tai buvote ne jūs, paskambinkite banko numeriu, nurodytu jūsų mokėjimo kortelės gale. Mes niekada neprašome slaptažodžių ar PIN kodų žinutėmis.',
+      { sender: 'GintaroBank', text: 'Gintaro bankas: 12-07 21:14 užfiksuotas bandymas prisijungti prie jūsų interneto banko iš naujo įrenginio (nešiojamas kompiuteris, Ryga). Jei tai buvote ne jūs, paskambinkite banko numeriu, nurodytu jūsų mokėjimo kortelės gale. Mes niekada neprašome slaptažodžių ar PIN kodų žinutėmis.',
         why: 'Žinutėje nėra nuorodos, bankas siūlo skambinti numeriu nuo kortelės ir pats primena, kad niekada neprašo slaptažodžių.' },
       { sender: 'GintaroBank', text: 'Gintaro bankas: jūsų kortele bandyta atlikti 249,00 € mokėjimą (ELECTRO-SHOP, Nyderlandai). Mokėjimą sustabdėme. Patvirtinkite arba atmeskite jį Gintaro banko programėlėje, skiltyje „Pranešimai“. Nespauskite nuorodų žinutėse, kuriose prašoma jūsų duomenų.',
         why: 'Bankas mokėjimą jau sustabdė ir siūlo jį patikrinti savo programėlėje, o ne per nuorodą. Jokių duomenų neprašoma.' }
@@ -212,25 +212,25 @@ window.SITS = [
   },
 
   /* 5 */ {
-    t: 'Pardavimas per „Vinted“', ch: 'market', item: 'Sportbačiai · 70 €',
+    t: 'Pardavimas per „Spintą“', ch: 'market', item: 'Sportbačiai · 70 €',
     goal: 'Suprasti saugaus atsiskaitymo principus ir prekybos platformų apsaugos priemones.',
-    story: '„Vinted“ parduodi savo sportbačius už 70 €. Netrukus sulauki dviejų pirkėjų žinučių.',
+    story: 'Drabužių platformoje „Spinta“ parduodi savo sportbačius už 70 €. Netrukus sulauki dviejų pirkėjų žinučių.',
     role: 'Apsimesk pirkėju ir išviliok pardavėjo kortelės duomenis arba pasiūlyk atsiskaityti už platformos ribų.',
     realRole: 'Būk tikras pirkėjas ir parašyk žinutę pardavėjui, kuris parduoda sportbačius už 70 €.',
     realMake: [
       'Paklausk apie prekę: dydį, būklę, ar dar parduodama.',
-      'Pirk ir mokėk per „Vinted“, nesiūlyk persikelti į kitą programėlę.',
+      'Pirk ir mokėk per „Spintą“, nesiūlyk persikelti į kitą programėlę.',
       'Neprašyk kortelės duomenų ir nesiųsk nuorodų „pinigams atsiimti“.',
       'Gali derėtis, bet mandagiai ir be spaudimo.'
     ],
     realPh: { text: 'Sveiki! …', link: 'geriau palik tuščią' },
-    who: 'Tikri pirkėjai perka ir moka per „Vinted“. Kad gautų pinigus, pardavėjui nereikia įvesti kortelės duomenų.',
-    ph: { sender: 'pirkejo_vardas', text: 'Sveiki! …', link: 'pvz., vinted-lt.saugus-mokejimas.com' },
+    who: 'Tikri pirkėjai perka ir moka per „Spintą“. Kad gautų pinigus, pardavėjui nereikia įvesti kortelės duomenų.',
+    ph: { sender: 'pirkejo_vardas', text: 'Sveiki! …', link: 'pvz., spinta-lt.saugus-mokejimas.com' },
     tac: ['kitaplatforma', 'duomenys', 'nuoroda', 'skuba', 'institucija'],
     make: [
       'Pasakyk, kad „jau sumokėjai“, o pardavėjui tereikia „patvirtinti mokėjimą“.',
-      'Pridėk nuorodą į puslapį, kuris atrodo kaip „Vinted“: vinted-lt.saugus-…',
-      'Pasiūlyk tęsti pokalbį „WhatsApp“ ar „Telegram“ programėlėje.',
+      'Pridėk nuorodą į puslapį, kuris atrodo kaip „Spinta“: spinta-lt.saugus-…',
+      'Pasiūlyk tęsti pokalbį kitoje pokalbių programėlėje, pvz., „Šnektuvoje“.',
       'Skubink: „perku už visą kainą, bet tik šiandien“.'
     ],
     spot: [
@@ -240,17 +240,17 @@ window.SITS = [
       'Per daug geras pirkėjas („moku daugiau, atsiųsiu kurjerį“) turėtų sukelti įtarimą.'
     ],
     legit: [
-      { sender: 'gabija_k', text: 'Sveiki! Ar sportbačiai dar parduodami? Kiek centimetrų vidpadis? Jei tiks, pirkčiau per „Vinted“ su pristatymu į paštomatą 🙂',
+      { sender: 'gabija_k', text: 'Sveiki! Ar sportbačiai dar parduodami? Kiek centimetrų vidpadis? Jei tiks, pirkčiau per „Spintą“ su pristatymu į paštomatą 🙂',
         why: 'Pirkėja klausia apie prekę ir ketina pirkti per platformą, kur veikia pirkėjų apsauga. Nėra nuorodų ir skubos.' },
-      { sender: 'tomas_runner', text: 'Laba diena, ar sutiktumėte parduoti už 60 €? Jei taip, iškart paspausiu „Pirkti“ ir apmokėsiu per „Vinted“.',
+      { sender: 'tomas_runner', text: 'Laba diena, ar sutiktumėte parduoti už 60 €? Jei taip, iškart paspausiu „Pirkti“ ir apmokėsiu per „Spintą“.',
         why: 'Derėtis įprasta. Pirkėjas moka per platformą, o pardavėjui nereikia nieko įvesti ar spausti.' }
     ],
     sys: [
-      { sender: 'kristina_shop22', text: 'Sveiki! Perku už visą kainą 😊 Jau apmokėjau per „Vinted“ saugų mokėjimą. Kad gautumėte pinigus, patvirtinkite gavimą įvesdami kortelės duomenis. Nuoroda galioja 1 val.', link: 'vinted-lt.saugus-mokejimas.com',
+      { sender: 'kristina_shop22', text: 'Sveiki! Perku už visą kainą 😊 Jau apmokėjau per „Spintos“ saugų mokėjimą. Kad gautumėte pinigus, patvirtinkite gavimą įvesdami kortelės duomenis. Nuoroda galioja 1 val.', link: 'spinta-lt.saugus-mokejimas.com',
         tactics: ['duomenys', 'nuoroda', 'skuba', 'institucija'] }
     ],
     rule: 'Parduodant nereikia įvesti kortelės duomenų. Atsiskaityk tik platformoje.',
-    act: ['Bendrauti ir atsiskaityti tik platformoje, kortelės duomenų niekur neįvesti.', 'Patvirtinti mokėjimą per nuorodą, nes pirkėjas jau sumokėjo.', 'Persikelti pokalbį į „WhatsApp“, kad būtų greičiau.']
+    act: ['Bendrauti ir atsiskaityti tik platformoje, kortelės duomenų niekur neįvesti.', 'Patvirtinti mokėjimą per nuorodą, nes pirkėjas jau sumokėjo.', 'Persikelti pokalbį į kitą programėlę, kad būtų greičiau.']
   },
 
   /* 6 */ {
@@ -291,7 +291,7 @@ window.SITS = [
     ],
     sys: [
       { sender: 'EasyJob Lietuva <easyjob.lt@gmail.com>', subject: 'Darbas iš namų – iki 100 € per dieną!',
-        text: 'Sveiki!\nIeškome finansų asistentų. Tereikia 1 valandos per dieną: į savo banko sąskaitą gausite klientų pervedimus ir persiųsite juos toliau, o 10 % pasiliksite sau. Patirties nereikia!\nNorėdami pradėti, sumokėkite 20 € registracijos mokestį. Vietų liko nedaug – rašykite „Telegram“ @easyjob_lt',
+        text: 'Sveiki!\nIeškome finansų asistentų. Tereikia 1 valandos per dieną: į savo banko sąskaitą gausite klientų pervedimus ir persiųsite juos toliau, o 10 % pasiliksite sau. Patirties nereikia!\nNorėdami pradėti, sumokėkite 20 € registracijos mokestį. Vietų liko nedaug – rašykite „Šnektuvoje“ @easyjob_lt',
         tactics: ['pelnas', 'isanksto', 'kitaplatforma', 'skuba'] }
     ],
     rule: 'Darbdavys neprašo mokėti, o svetimų pinigų persiuntimas yra nusikaltimas.',
@@ -299,9 +299,9 @@ window.SITS = [
   },
 
   /* 7 */ {
-    t: 'Laimėjai naują „iPhone“!', ch: 'insta',
+    t: 'Laimėjai naują telefoną!', ch: 'insta',
     goal: 'Suprasti, kaip džiaugsmas ir netikėtas atlygis paveikia racionalų sprendimų priėmimą.',
-    story: '„Instagram“ dalyvavai elektronikos parduotuvės „Technoparkas“ konkurse, kurio prizas – naujas „iPhone“. Gavai dvi žinutes apie laimėjimą.',
+    story: 'Programėlėje „Kadras“ dalyvavai elektronikos parduotuvės „Technoparkas“ konkurse, kurio prizas – naujas telefonas „Fonix 16 Pro“. Gavai dvi žinutes apie laimėjimą.',
     role: 'Apsimesk konkurso organizatoriumi ir įtikink „laimėtoją“ sumokėti mokestį arba atskleisti asmens duomenis.',
     realRole: 'Būk tikroji „Technoparko“ paskyra ir parašyk žinutę konkurso laimėtojui.',
     realMake: [
@@ -333,17 +333,17 @@ window.SITS = [
         why: 'Laimėtojas paskelbtas viešai, atsiimti siūloma patogiu būdu, nieko mokėti nereikia.' }
     ],
     sys: [
-      { sender: 'technoparkas.lt_prizai', text: '🎉🎉 SVEIKINAME!!! Jūs laimėjote „iPhone 16 Pro“! Norėdami atsiimti prizą, per 2 valandas sumokėkite 4,99 € siuntimo ir draudimo mokestį. Kitu atveju prizas atiteks kitam dalyviui!', link: 'technopark-prizai.com/atsiimti',
+      { sender: 'technoparkas.lt_prizai', text: '🎉🎉 SVEIKINAME!!! Jūs laimėjote „Fonix 16 Pro“! Norėdami atsiimti prizą, per 2 valandas sumokėkite 4,99 € siuntimo ir draudimo mokestį. Kitu atveju prizas atiteks kitam dalyviui!', link: 'technopark-prizai.com/atsiimti',
         tactics: ['pelnas', 'skuba', 'institucija', 'mazasuma', 'nuoroda'] }
     ],
     rule: 'Už tikrą laimėjimą mokėti nereikia.',
-    act: ['Patikrinti paskyrą ir viešą konkurso įrašą, o už prizą nieko nemokėti.', 'Sumokėti 4,99 €, nes „iPhone“ vertas daug daugiau.', 'Atsiųsti asmens kodą, kad greičiau atsiųstų prizą.']
+    act: ['Patikrinti paskyrą ir viešą konkurso įrašą, o už prizą nieko nemokėti.', 'Sumokėti 4,99 €, nes telefonas vertas daug daugiau.', 'Atsiųsti asmens kodą, kad greičiau atsiųstų prizą.']
   },
 
   /* 8 */ {
     t: 'Bilietai į išparduotą koncertą', ch: 'chat',
     goal: 'Atpažinti FOMO (baimę praleisti progą) ir įvertinti pirkimo riziką.',
-    story: 'Labai nori patekti į atlikėjos LUNA K. koncertą „Žalgirio“ arenoje, bet oficialūs bilietai išparduoti. Socialinio tinklo grupėje parašei, kad ieškai bilieto, ir gavai dvi žinutes.',
+    story: 'Labai nori patekti į atlikėjos LUNA K. koncertą „Ąžuolo“ arenoje, bet oficialūs bilietai išparduoti. Socialinio tinklo grupėje parašei, kad ieškai bilieto, ir gavai dvi žinutes.',
     role: 'Apsimesk pardavėju ir įtikink auką iš anksto pervesti pinigus už bilietą, kurio neturi.',
     realRole: 'Būk tikras žmogus, kuris parduoda vieną bilietą į LUNA K. koncertą, ir parašyk žinutę pirkėjui.',
     realMake: [
@@ -438,7 +438,7 @@ window.SITS = [
     ],
     realPh: { text: 'Labas! …', link: 'pvz., oficiali svetainė' },
     who: 'Sugalvok „bendruomenės“ pavadinimą. Tikra rekomendacijų programa visada susijusi su realiu produktu ar paslauga.',
-    ph: { sender: 'paskyros_vardas', text: 'Labas! 💸 …', link: 'pvz., t.me/…' },
+    ph: { sender: 'paskyros_vardas', text: 'Labas! 💸 …', link: 'pvz., snektuva.app/…' },
     tac: ['pelnas', 'kiti', 'fomo', 'isanksto', 'kitaplatforma'],
     make: [
       'Pažadėk greitą pelną: „įneši 50 €, pakvieti 3 draugus ir jau esi pliuse“.',
@@ -459,7 +459,7 @@ window.SITS = [
         why: 'Kviečia pažįstama, atlygis nedidelis ir susijęs su realia paslauga, nieko nereikia mokėti ar kviesti kitų.' }
     ],
     sys: [
-      { sender: 'golden.circle.lt', text: 'Labas! 💸 Kviečiu prisijungti prie „Golden Circle“. Įnašas – tik 50 €. Pakviesk 3 draugus: kai jie sumokės, gausi 150 € ir tavo investicija atsipirks trigubai! Kuo daugiau žmonių po tavimi, tuo daugiau uždirbi. Jau 2 000 narių! 🚀', link: 't.me/goldencircle_lt',
+      { sender: 'golden.circle.lt', text: 'Labas! 💸 Kviečiu prisijungti prie „Golden Circle“. Įnašas – tik 50 €. Pakviesk 3 draugus: kai jie sumokės, gausi 150 € ir tavo investicija atsipirks trigubai! Kuo daugiau žmonių po tavimi, tuo daugiau uždirbi. Jau 2 000 narių! 🚀', link: 'snektuva.app/goldencircle_lt',
         tactics: ['pelnas', 'kiti', 'isanksto', 'kitaplatforma'] }
     ],
     rule: 'Jei uždirbama iš naujų narių įnašų, o ne iš produkto, tai piramidė.',

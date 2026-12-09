@@ -21,14 +21,14 @@ function apgEngine(store, cfg) {
       p = store.lock(function () {
         var q = store.getProps();
         if (q.code && q.gameId) return q;
-        q = { code: code4(), gameId: store.uuid(), round: '', assigned: '', finished: '', played: '[]', pc: '0' };
+        q = { code: code4(), gameId: store.uuid(), round: '', assigned: '', finished: '', played: '[]', pc: '0', av: '0' };
         store.setProps(q);
         return q;
       });
     }
     var r = J(p.round);
     return { code: p.code, gameId: p.gameId, round: r, assigned: !!(r && p.assigned === String(r.n)),
-             finished: p.finished === '1', played: J(p.played) || [], pc: Number(p.pc || 0), now: store.now(), grace: GR };
+             finished: p.finished === '1', played: J(p.played) || [], pc: Number(p.pc || 0), av: Number(p.av || 0), now: store.now(), grace: GR };
   }
 
   function phase(s) {
@@ -208,6 +208,67 @@ function apgEngine(store, cfg) {
     return res || api_round(id, n);
   }
 
+
+  /* ---------- personažai ir laukiamasis ----------
+     Personažas – mažas JSON objektas su elementų identifikatoriais ir spalvomis (žr. avatarai.js).
+     Serveris jo nepiešia, tik patikrina, kad tai paprastas objektas, ir saugo lape „Personažai“. */
+  function cleanAvatar(raw) {
+    var o = raw;
+    if (typeof o === 'string') { if (o.length > 1200) return null; try { o = JSON.parse(o); } catch (e) { return null; } }
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return null;
+    var out = {}, k = 0;
+    for (var key in o) {
+      if (!o.hasOwnProperty(key) || k > 30) continue;
+      if (!/^[a-zA-Z]{1,8}$/.test(key)) continue;
+      var v = o[key];
+      if (typeof v === 'number' && isFinite(v)) v = Math.round(v);
+      else if (typeof v === 'string' && /^(#[0-9A-Fa-f]{6}|[a-z0-9]{1,12})$/.test(v)) v = v;
+      else continue;
+      out[key] = v; k++;
+    }
+    return JSON.stringify(out);
+  }
+  function avatarsOf(gid) { return store.avatars ? store.avatars(gid) : []; }
+  function bump() { var p = store.getProps(); store.setProps({ av: String(Number(p.av || 0) + 1) }); }
+  function rosterOf(gid) {
+    var ps = store.players(gid), av = avatarsOf(gid), by = {}, seen = store.seen ? store.seen(gid) : {};
+    av.forEach(function (a) { by[a.id] = a; });
+    return ps.map(function (p) {
+      var a = by[p.id];
+      return { id: p.id, name: p.name, av: a && a.avatar ? String(a.avatar) : '', ready: !!(a && (a.ready === true || a.ready === 'TAIP')), seen: seen[p.id] || 0 };
+    });
+  }
+  // Laukiamojo būsena. Jei ver nepasikeitė, žaidėjų sąrašo nesiunčiame (taupome srautą, kai prisijungę 30+ mokinių).
+  function api_lobby(id, ver) {
+    var s = maybeAssign(st());
+    s.phase = phase(s);
+    if (id && store.touch) store.touch(s.gameId, id);
+    var key = s.av + ':' + s.pc;
+    var out = { state: s, ver: key };
+    if (String(ver || '') !== key) {
+      out.players = store.cached ? store.cached('ros:' + s.gameId + ':' + key, function () { return rosterOf(s.gameId); }) : rosterOf(s.gameId);
+    }
+    return out;
+  }
+  function api_saveAvatar(id, raw, ready) {
+    var s = st();
+    var p = player(s.gameId, id);
+    if (!p) return { error: 'Žaidėjas nerastas. Prisijunk iš naujo.' };
+    var js = raw === null || raw === undefined ? null : cleanAvatar(raw);
+    if (raw !== null && raw !== undefined && !js) return { error: 'Netinkamas personažo formatas.' };
+    store.lock(function () {
+      var cur = null, all = avatarsOf(s.gameId);
+      for (var i = 0; i < all.length; i++) if (all[i].id === id) { cur = all[i]; break; }
+      var row = cur || { gid: s.gameId, id: id, name: p.name, avatar: '', ready: false };
+      if (js) row.avatar = js;
+      if (ready === true || ready === false) row.ready = ready;
+      row.name = p.name; row.time = new Date(store.now());
+      store.setAvatar(row);
+      bump();
+    });
+    return { ok: true };
+  }
+
   /* ---------- mokytojas ---------- */
   function api_teacher(pin) {
     checkPin(pin);
@@ -215,7 +276,7 @@ function apgEngine(store, cfg) {
     s.phase = phase(s);
     var players = store.players(gid), msgs = store.msgs(gid), gs = store.guesses(gid);
     var list = scores(gid, players, msgs, gs);
-    var out = { state: s, players: list, short: cfg.short || '' };
+    var out = { state: s, players: list, short: cfg.short || '', roster: store.avatars ? rosterOf(gid) : null };
     if (s.round) {
       var n = s.round.n;
       var rg = gs.filter(function (g) { return Number(g.n) === n; });
@@ -300,13 +361,13 @@ function apgEngine(store, cfg) {
   function api_newGame(pin) {
     checkPin(pin);
     store.lock(function () {
-      store.setProps({ code: code4(), gameId: store.uuid(), round: '', assigned: '', finished: '', played: '[]', pc: '0' });
+      store.setProps({ code: code4(), gameId: store.uuid(), round: '', assigned: '', finished: '', played: '[]', pc: '0', av: '0' });
     });
     return api_teacher(pin);
   }
 
   return { getState: api_getState, join: api_join, submit: api_submit, round: api_round, guess: api_guess,
     teacher: api_teacher, startRound: api_startRound, endWriting: api_endWriting, endGuessing: api_endGuessing,
-    reject: api_reject, finish: api_finish, newGame: api_newGame };
+    reject: api_reject, finish: api_finish, newGame: api_newGame, lobby: api_lobby, saveAvatar: api_saveAvatar };
 }
 if (typeof module !== 'undefined') module.exports = apgEngine;

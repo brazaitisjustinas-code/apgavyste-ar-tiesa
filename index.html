@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="personazai.css?v=5" rel="stylesheet">
 <style>
 /* =========================================================
    DIZAINO SISTEMA
@@ -77,7 +78,7 @@ p{margin:0 0 12px}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s linear}
 .bar.hot i{background:var(--bad)}
 @media(max-width:700px){.brand .mode{display:none}.brand b{font-size:18px}.top-in{padding:8px 12px;gap:8px}.hud span{font-size:12px;padding:4px 7px}.seal{width:28px;height:28px}}
-@media(max-width:430px){.brand b{display:none}}
+@media(max-width:430px){.brand b{font-size:15px;overflow:hidden;text-overflow:ellipsis;letter-spacing:.04em}}
 main{position:relative;z-index:1;max-width:1260px;margin:0 auto;padding:26px 18px 70px}
 .stack>*+*{margin-top:18px}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -105,6 +106,7 @@ main{position:relative;z-index:1;max-width:1260px;margin:0 auto;padding:26px 18p
 .clip{position:absolute!important;top:-14px;left:28px;width:22px;height:46px;fill:none;stroke:#8B8F94;stroke-width:2.4;stroke-linecap:round;z-index:2}
 .tab{position:absolute!important;top:-26px;left:0;height:26px;padding:4px 16px 0;background:var(--paper);border-radius:4px 4px 0 0;font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;color:var(--ink2);text-transform:uppercase}
 .folder{margin-top:34px;border-top-left-radius:0}
+.folder>.clip{left:auto;right:30px}
 .field-row{display:grid;grid-template-columns:110px 1fr;gap:4px 14px;padding:8px 0;border-bottom:1px solid #00000018}
 .field-row:last-child{border-bottom:0}
 .field-row dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);padding-top:3px}
@@ -118,6 +120,8 @@ main{position:relative;z-index:1;max-width:1260px;margin:0 auto;padding:26px 18p
 .stamp.bad{color:#9E2F33}
 .stamp.dim{color:var(--ink2)}
 .stamp-abs{position:absolute!important;right:18px;top:16px}
+@media(max-width:520px){.stamp.big{white-space:normal;font-size:22px;max-width:100%;text-align:center}}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 /* ---------- mygtukai ir laukai ---------- */
 .btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line2);border-radius:var(--r);padding:11px 18px;min-height:46px;background:var(--surf2);color:var(--tx);font-family:var(--f-head);font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .12s var(--ease),background-color .15s,border-color .15s;box-shadow:0 2px 0 #0007}
 .btn:hover:not(:disabled){border-color:var(--tx2)}
@@ -135,11 +139,11 @@ main{position:relative;z-index:1;max-width:1260px;margin:0 auto;padding:26px 18p
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 label.fld{display:block;margin-bottom:14px}
 label.fld>span{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx2);margin-bottom:5px}
-input[type=text],input[type=password],select,textarea{width:100%;padding:10px 12px;min-height:44px;border-radius:var(--r);border:1px solid var(--line2);background:var(--bg);color:var(--tx)}
+input[type=text],input[type=password],input:not([type]),select,textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px;min-height:44px;border-radius:var(--r);border:1px solid var(--line2);background:var(--bg);color:var(--tx)}
 input::placeholder,textarea::placeholder{color:var(--tx2);opacity:.6}
 textarea{min-height:140px;resize:vertical;line-height:1.5}
 select{appearance:none;background-image:linear-gradient(45deg,#0000 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,#0000 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
-.code-in{font-family:var(--f-mono);font-size:34px;letter-spacing:.5em;text-align:center;font-weight:600;padding-left:.5em!important}
+.code-in{width:100%;min-width:0;font-family:var(--f-mono);font-size:34px;letter-spacing:.5em;text-align:center;font-weight:600;padding-left:.5em!important}
 /* žymos */
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:transparent;border-radius:var(--r);padding:6px 10px;font-size:13px;line-height:1.25;cursor:pointer;text-align:left;color:inherit}
@@ -241,7 +245,8 @@ body[data-mode=det] .board,body[data-mode=hq] .board{background-color:#1C2930}
 /* ---------- profilis ---------- */
 .idcard{display:grid;grid-template-columns:78px 1fr;gap:14px;align-items:start}
 .idcard .ph{width:78px;height:96px;background:var(--ink);color:var(--paper);display:grid;place-items:center;position:relative;overflow:hidden}
-.idcard .ph svg{width:62px;height:62px;margin-top:22px;color:var(--paper2)}
+.idcard .ph>svg{width:62px;height:62px;margin-top:22px;color:var(--paper2)}
+.idcard .ph .avw{width:78px;height:96px}.idcard .ph .avw svg{width:100%;height:100%;object-fit:cover}
 .idcard .nm{font-family:var(--f-head);font-size:26px;font-weight:700;text-transform:uppercase;line-height:1}
 .rankline{display:flex;gap:4px;margin:10px 0 4px}
 .rankline i{flex:1;height:6px;background:#0002}
@@ -397,14 +402,16 @@ details[open]>summary:before{content:"–"}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="achtoast" id="achtoast" role="status" aria-live="polite"></div>
 
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 <script>
 window.__showErr = function(msg){ var m=document.getElementById('app'); if(m) m.innerHTML='<div class="panel" style="border-color:#E0796B"><h2>Nepavyko paleisti žaidimo</h2><p>Nufotografuok šį pranešimą ir parodyk mokytojui.</p><p class="mono small">'+String(msg).replace(/</g,'&lt;')+'</p></div>'; };
 window.addEventListener('error', function(e){ window.__showErr((e.message||'Klaida')+(e.lineno?' (eilutė '+e.lineno+')':'')); });
 </script>
-<script src="situacijos.js?v=4"></script>
-<script src="iliustracijos.js?v=4"></script>
-<script src="variklis.js?v=4"></script>
+<script src="situacijos.js?v=5"></script>
+<script src="iliustracijos.js?v=5"></script>
+<script src="variklis.js?v=5"></script>
+<script src="avatarai.js?v=5"></script>
+<script src="kurejas.js?v=5"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" async></script>
 <script>
 /* =========================================================
@@ -416,7 +423,7 @@ const PAGE_URL = location.href.split('#')[0].split('?')[0];
 const LOCAL_KEY = 'apg-local-db';
 
 const localStore = {
-  db(){ try{ return JSON.parse(localStorage.getItem(LOCAL_KEY)) || {props:{},P:[],M:[],G:[]}; }catch(e){ return {props:{},P:[],M:[],G:[]}; } },
+  db(){ let d; try{ d = JSON.parse(localStorage.getItem(LOCAL_KEY)); }catch(e){} d = d || {props:{},P:[],M:[],G:[]}; d.A = d.A || []; d.seen = d.seen || {}; return d; },
   put(d){ localStorage.setItem(LOCAL_KEY, JSON.stringify(d)); },
   getProps(){ return Object.assign({}, this.db().props); },
   setProps(o){ const d=this.db(); Object.assign(d.props, o); this.put(d); },
@@ -429,11 +436,16 @@ const localStore = {
   upsertMsg(o){ const d=this.db(); const i=d.M.findIndex(m=>m.gid===o.gid&&Number(m.n)===Number(o.n)&&m.authorId===o.authorId); const c=Object.assign({},o); delete c._row; if(i>=0) d.M[i]=c; else d.M.push(c); this.put(d); },
   guesses(gid){ return this.db().G.filter(g=>g.gid===gid); },
   addGuesses(rows){ const d=this.db(); d.G.push(...rows); this.put(d); },
-  setGuess(o){ const d=this.db(); const i=d.G.findIndex(g=>g.gid===o.gid&&Number(g.n)===Number(o.n)&&g.rid===o.rid); if(i>=0) d.G[i]=o; this.put(d); }
+  setGuess(o){ const d=this.db(); const i=d.G.findIndex(g=>g.gid===o.gid&&Number(g.n)===Number(o.n)&&g.rid===o.rid); if(i>=0) d.G[i]=o; this.put(d); },
+  avatars(gid){ return this.db().A.filter(a=>a.gid===gid); },
+  setAvatar(o){ const d=this.db(); const c=Object.assign({},o); delete c._row; const i=d.A.findIndex(a=>a.gid===o.gid&&a.id===o.id); if(i>=0) d.A[i]=c; else d.A.push(c); this.put(d); },
+  touch(gid, id){ const d=this.db(); d.seen[gid+':'+id]=Date.now(); this.put(d); },
+  seen(gid){ const d=this.db(), o={}; Object.keys(d.seen).forEach(k=>{ const [g,id]=k.split(':'); if(g===gid) o[id]=d.seen[k]; }); return o; }
 };
 const LOCAL = REMOTE ? null : apgEngine(localStore, {pin:'1234', grace:4, sitCount:SITS.length, legitVariants:2, sysVariants:1, writeSec:180, guessSec:60});
 
 let clockOff = 0;
+const OLD_SERVER = 'OLD_SERVER'; // serveryje dar senas Code.gs be personažų
 function remote(fn, ...args){
   const ctl = window.AbortController ? new AbortController() : null;
   const t = setTimeout(()=>{ if(ctl) ctl.abort(); }, 25000);
@@ -441,7 +453,8 @@ function remote(fn, ...args){
   return fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({fn, args}), redirect:'follow', signal: ctl?ctl.signal:undefined})
     .then(r=>r.json())
     .catch(()=>{ throw 'Nepavyko susisiekti su serveriu. Patikrink interneto ryšį.'; })
-    .then(r=>{ if(r && r.__error) throw (/^Nežinoma užklausa/.test(r.__error) ? 'Serveris atsako, bet jame įdiegtas ne šio žaidimo Code.gs (tikriausiai „Turtingiausio studento“). Žr. DIEGIMAS.md, 1 žingsnis.' : r.__error); const v=r?r.result:null; syncClock(v, t0); return v; })
+    .then(r=>{ if(r && r.__error && /^Nežinoma užklausa: (lobby|saveAvatar)/.test(r.__error)) throw OLD_SERVER;
+      if(r && r.__error) throw (/^Nežinoma užklausa/.test(r.__error) ? 'Serveris atsako, bet jame įdiegtas ne šio žaidimo Code.gs (tikriausiai „Turtingiausio studento“). Žr. DIEGIMAS.md, 1 žingsnis.' : r.__error); const v=r?r.result:null; syncClock(v, t0); return v; })
     .finally(()=>clearTimeout(t));
 }
 function syncClock(v, t0){
@@ -493,7 +506,8 @@ function msgOf(sit, o){
 }
 
 /* Telefono ekranas. mark – raidė/indeksas, jei sakinius galima žymėti kaip įtartinus fragmentus. */
-function fragments(text){ return String(text||'').match(/[^.!?…\n]+[.!?…]*[\s]*|\n+/g) || []; }
+// Sakiniai žymėjimui. Taškas sakinio pabaiga laikomas tik tada, kai po jo eina tarpas (kad „bankas.top“ neskiltų).
+function fragments(text){ const out=[]; String(text||'').split(/(\n+)/).forEach(part=>{ if(/^\n+$/.test(part)){ out.push(part); return; } part.split(/(?<=[.!?…])\s+/).forEach(x=>{ if(x.trim()) out.push(x+' '); }); }); return out; }
 function textHtml(text, mark){
   if(mark===undefined) return rich(text);
   let i=0;
@@ -535,15 +549,20 @@ function playFx(kind, n, done){
   fxT.forEach(clearTimeout); fxT = [];
   const fx = $('#fx'), box = $('#fx-in');
   const at = (ms, fn) => fxT.push(setTimeout(fn, REDUCED ? Math.min(ms, 60) : ms));
+  // Personažas perėjimo ekrane: ta pati tapatybė, keičiasi tik vaidmens atributai
+  const hasAv = !!(ME && MYAV);
+  const avEl = (mode)=> hasAv ? `<div class="avw fx-av">${AV.render(MYAV, {mode, tag: mode==='scam'?opNo(n):mode==='det'?tagDet():''})}</div>` : '';
   if(kind==='toScam'){
-    box.innerHTML = `<div class="fx-l k">Gautas naujas užsakymas</div><div class="fx-l big">Nauja operacija</div><div class="fx-l sub">${opNo(n)} · vaidmuo: apgavikas</div><div class="fx-stamp">Slapta</div>`;
+    box.innerHTML = `${avEl('neutral')}<div class="fx-l k">Gautas naujas užsakymas</div><div class="fx-l big">Nauja operacija</div><div class="fx-l sub">${opNo(n)} · vaidmuo: apgavikas</div><div class="fx-stamp">Slapta</div>`;
     fx.style.background = '#0d0c0e';
     fx.className = 'fx on';
-    at(80, ()=>box.children[0].classList.add('show'));
-    at(300, ()=>box.children[1].classList.add('show'));
-    at(650, ()=>box.children[2].classList.add('show'));
-    at(950, ()=>box.children[3].classList.add('show'));
-    at(REDUCED?900:1750, ()=>{ fx.className='fx out'; if(done) done(); });
+    const off = hasAv ? 1 : 0;
+    if(hasAv){ at(40, ()=>box.children[0].classList.add('show')); at(520, ()=>K.morph(box.children[0], MYAV, 'scam', opNo(n))); }
+    at(80, ()=>box.children[off].classList.add('show'));
+    at(300, ()=>box.children[off+1].classList.add('show'));
+    at(650, ()=>box.children[off+2].classList.add('show'));
+    at(950, ()=>box.children[off+3].classList.add('show'));
+    at(REDUCED?900:(hasAv?2100:1750), ()=>{ fx.className='fx out'; if(done) done(); });
   } else {
     box.innerHTML = `<div class="fx-l big">Operacija baigta</div><div class="fx-stamp">Uždaryta</div>`;
     fx.style.background = '#0d0c0e';
@@ -552,13 +571,15 @@ function playFx(kind, n, done){
     at(420, ()=>box.children[1].classList.add('show'));
     at(1150, ()=>{
       setMode('det'); fx.style.background = '#0f171d';
-      box.innerHTML = `<div class="fx-l k">Vaidmenys keičiasi</div><div class="fx-l big">Naujas vaidmuo: detektyvas</div><div class="fx-l sub">${caseNo(n)} atidaryta</div><div class="fx-stamp det">Byla</div>`;
-      at(40, ()=>box.children[0].classList.add('show'));
-      at(220, ()=>box.children[1].classList.add('show'));
-      at(600, ()=>box.children[2].classList.add('show'));
-      at(900, ()=>box.children[3].classList.add('show'));
+      box.innerHTML = `${avEl('scam')}<div class="fx-l k">Vaidmenys keičiasi</div><div class="fx-l big">Naujas vaidmuo: detektyvas</div><div class="fx-l sub">${caseNo(n)} atidaryta</div><div class="fx-stamp det">Byla</div>`;
+      const off = hasAv ? 1 : 0;
+      if(hasAv){ box.children[0].classList.add('show'); at(260, ()=>K.morph(box.children[0], MYAV, 'det', tagDet())); }
+      at(40, ()=>box.children[off].classList.add('show'));
+      at(220, ()=>box.children[off+1].classList.add('show'));
+      at(600, ()=>box.children[off+2].classList.add('show'));
+      at(900, ()=>box.children[off+3].classList.add('show'));
     });
-    at(REDUCED?1000:2900, ()=>{ fx.className='fx out'; if(done) done(); });
+    at(REDUCED?1000:(hasAv?3200:2900), ()=>{ fx.className='fx out'; if(done) done(); });
   }
 }
 
@@ -614,8 +635,12 @@ function checkAch(){
   ls.set(rk, p.ri);
   const msgs = fresh.map(x=>{ const a=ACHS.find(y=>y.k===x); return {ic:a.ic, t:'Pasiekimas atrakintas', d:a.t}; });
   if(p.ri>hadR) msgs.unshift({ic:'medal', t:'Naujas rangas', d:p.rank.t});
+  // nauji personažo elementai
+  checkUnlocks().forEach(u=>msgs.push({av:previewUnlock(u), t:'Naujas personažo elementas', d:AV.LOCKS[u].t+'. Užsidėk jį per „Keisti personažą“.'}));
   msgs.forEach((m,i)=>setTimeout(()=>{
-    const el=$('#achtoast'); el.innerHTML = `${ic(m.ic)}<div><div class="kicker" style="color:var(--ink2)">${esc(m.t)}</div><b>${esc(m.d)}</b></div>`;
+    const el=$('#achtoast');
+    const pic = m.av ? K.box(m.av, {cls:'av-mini lg sq', vb:'20 40 160 184'}) : (MYAV && m.ic==='medal' ? K.mini(MYAV, {size:'md', mode:'det'}) : ic(m.ic));
+    el.innerHTML = `${pic}<div><div class="kicker" style="color:var(--ink2)">${esc(m.t)}</div><b>${esc(m.d)}</b></div>`;
     el.classList.add('show'); setTimeout(()=>el.classList.remove('show'), 3200);
   }, 600 + i*3600));
 }
@@ -624,7 +649,7 @@ function idCard(full){
   const p = profile(), nx = p.next, prog = nx ? Math.round((p.xp-p.rank.xp)/(nx.xp-p.rank.xp)*100) : 100;
   return `<div class="doc">
     <div class="row" style="margin-bottom:12px"><span class="kicker">Detektyvo pažymėjimas</span><span class="spacer"></span><span class="mono small muted">${badgeNo()}</span></div>
-    <div class="idcard"><div class="ph">${ic('user')}</div><div>
+    <div class="idcard"><div class="ph">${MYAV ? K.box(MYAV, {crop:'head', mode:'det', label:'Tavo personažas'}) : ic('user')}</div><div>
       <div class="nm">${esc(ME.name)}</div>
       <div class="small" style="margin-top:6px">Rangas: <b>${esc(p.rank.t)}</b></div>
       <div class="rankline" aria-hidden="true">${RANKS.map((r,i)=>`<i class="${i<=p.ri?'on':''}"></i>`).join('')}</div>
@@ -661,6 +686,145 @@ let viewKey = '', prevPh = 'loading';
 let pollT = null, busy = false, draft = null, lastSent = '', sending = false, autoT = null;
 let notes = null, guessing = false;
 
+/* =========================================================
+   PERSONAŽAI: būsena, išsaugojimas, sinchronizacija
+   Personažas saugomas naršyklėje iškart (neprarandamas nutrūkus ryšiui) ir siunčiamas į serverį po trumpos pauzės.
+   ========================================================= */
+const K = window.Kurejas;
+let MYAV = null, AVINIT = null, MYREADY = false, avDirty = false, avSending = false, avSaveT = null, avFail = false;
+let AV_OK = null;                       // null – nežinoma, false – serveryje senas Code.gs
+const AVS = { ver:'', list:[], byId:{}, byName:{}, loading:false };
+let CREATOR = null;
+function avKey(){ return 'apg-av-'+ME.gameId+'-'+ME.id; }
+function loadMyAv(){
+  if(!ME) return;
+  const st = ls.get(avKey(), null);
+  if(st && st.cfg){ MYAV = AV.sanitize(st.cfg, ME.id); AVINIT = AV.sanitize(st.init||st.cfg, ME.id); MYREADY = !!st.ready; avDirty = !!st.dirty; }
+  else {
+    // naujas žaidėjas: atsitiktinis personažas (arba paskutinis šiame įrenginyje sukurtas), kad niekas neliktų be personažo
+    const last = ls.get('apg-av-last', null);
+    MYAV = last && last.cfg && last.gid!==ME.gameId ? AV.sanitize(last.cfg, ME.id) : AV.random(ME.id);
+    const lk = AV.lockedIn(MYAV, unlocks()); lk.forEach(k=>{ MYAV[k] = AV.random(ME.id+k)[k]; if(AV.item(k,MYAV[k]).lock) MYAV[k] = AV.cat(k).items[0].id; });
+    AVINIT = Object.assign({}, MYAV); MYREADY = false; avDirty = true; persistAv();
+  }
+}
+function persistAv(){ if(ME){ ls.set(avKey(), {cfg:MYAV, init:AVINIT, ready:MYREADY, dirty:avDirty}); ls.set('apg-av-last', {gid:ME.gameId, cfg:MYAV}); } }
+function setMyAv(cfg){ MYAV = AV.sanitize(cfg, ME.id); queueAvSave(); applyMine(); }
+function queueAvSave(delay){ avDirty = true; persistAv(); clearTimeout(avSaveT); avSaveT = setTimeout(flushAv, delay===undefined ? 1600 : delay); avStatus(); }
+function flushAv(){
+  clearTimeout(avSaveT);
+  if(!ME || AV_OK===false || !avDirty || avSending) { avStatus(); return Promise.resolve(); }
+  avSending = true; avStatus();
+  const snap = JSON.stringify(MYAV), r = MYREADY;
+  return api('saveAvatar', ME.id, snap, r).then(res=>{
+    avSending = false; avFail = false;
+    if(res && res.error){ toast(res.error); avStatus(); return; }
+    AV_OK = true;
+    if(JSON.stringify(MYAV)===snap && MYREADY===r){ avDirty = false; persistAv(); } else queueAvSave(700);
+    avStatus();
+  }).catch(e=>{
+    avSending = false;
+    if(e===OLD_SERVER){ AV_OK = false; avStatus(); return; }
+    avFail = true; avStatus(); avSaveT = setTimeout(flushAv, 5000);
+  });
+}
+window.addEventListener('online', ()=>{ if(avDirty) flushAv(); });
+function avStatus(){
+  if(!CREATOR) return;
+  let h;
+  if(AV_OK===false) h = `${K.ic('save')} Išsaugota šiame įrenginyje`;
+  else if(avSending) h = `<span class="spin" style="width:12px;height:12px"></span> Saugoma…`;
+  else if(avFail) h = `${K.ic('off')} Nėra ryšio. Išsaugota šiame įrenginyje, išsiųsime vėliau`;
+  else if(avDirty) h = `${K.ic('clock')} Keičiama…`;
+  else h = `${K.ic('cloud')} Išsaugota`;
+  CREATOR.status(h);
+}
+function applyRoster(players, ver){
+  AVS.ver = ver || AVS.ver;
+  AVS.list = players.map(p=>({ id:p.id, name:p.name, ready:!!p.ready, seen:p.seen||0, cfg: AV.sanitize(p.av, p.id), has: !!p.av }));
+  AVS.byId = {}; AVS.byName = {};
+  AVS.list.forEach(p=>{ AVS.byId[p.id] = p; AVS.byName[String(p.name).toLowerCase()] = p; });
+  applyMine();
+}
+function applyMine(){
+  if(!ME || !MYAV) return;
+  let me = AVS.byId[ME.id];
+  if(!me){ me = {id:ME.id, name:ME.name, ready:MYREADY, cfg:MYAV, has:true}; AVS.list.push(me); AVS.byId[ME.id]=me; AVS.byName[ME.name.toLowerCase()]=me; }
+  me.cfg = MYAV; me.ready = MYREADY;
+}
+function avOf(id, name){
+  if(ME && (id===ME.id || (!id && name && name.toLowerCase()===ME.name.toLowerCase())) && MYAV) return MYAV;
+  const p = (id && AVS.byId[id]) || (name && AVS.byName[String(name).toLowerCase()]);
+  return p ? p.cfg : AV.sanitize(null, id || name || 'x');
+}
+function refreshRoster(){
+  if(AV_OK===false || AVS.loading || !ME) return;
+  AVS.loading = true;
+  api('lobby', ME.id, AVS.ver).then(r=>{ AVS.loading=false; AV_OK = true; if(r.players) applyRoster(r.players, r.ver); }).catch(e=>{ AVS.loading=false; if(e===OLD_SERVER) AV_OK=false; });
+}
+function tagOp(n){ return opNo(n||1); }
+function tagDet(){ return 'TYR-' + badgeNo().slice(3); }
+
+/* Kosmetiniai apdovanojimai: tik išvaizda, saugomi šios žaidimo sesijos ribose */
+function unlocks(){
+  if(!ME) return {};
+  const k = 'apg-unl-'+ME.gameId+'-'+ME.id, had = ls.get(k, {});
+  const p = profile(), hits = p.list.reduce((a,r)=>a+(r.hits||[]).length, 0);
+  const now = {
+    badge: p.solved>=1,
+    hat: !!p.got.streak,
+    coat: hits>=5,
+    shield: p.list.some(r=>r.safe===true),
+    senior: p.cases>=3 && p.solved===p.cases,
+    expert: p.ri>=4 || (p.cases>=4 && p.solved/p.cases>=0.8)
+  };
+  const out = Object.assign({}, had); Object.keys(now).forEach(x=>{ if(now[x]) out[x]=true; });
+  return out;
+}
+function checkUnlocks(){
+  if(!ME) return [];
+  const k = 'apg-unl-'+ME.gameId+'-'+ME.id, had = ls.get(k, {}), u = unlocks();
+  const fresh = Object.keys(u).filter(x=>u[x] && !had[x]);
+  ls.set(k, u);
+  if(CREATOR) CREATOR.setUnlocked(u);
+  return fresh;
+}
+// Kokiame elemente yra atrakintas daiktas (rodomas pranešime su personažu)
+function previewUnlock(key){
+  const c = Object.assign({}, MYAV);
+  AV.CATS.forEach(cat=>cat.items.forEach(it=>{ if(it.lock===key) c[cat.k]=it.id; }));
+  return c;
+}
+
+/* Personažo redaktorius modaliniame lange (per žaidimą, pvz., užsidėti atrakintą elementą) */
+function openCreator(){
+  if($('#cc-modal')) return;
+  const m = document.createElement('div');
+  m.className = 'modal'; m.id = 'cc-modal'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-label','Personažo redaktorius');
+  m.innerHTML = `<div class="modal-in"><div class="modal-h">${ic('user')}<b>Tavo personažas</b><button class="btn sm" id="cc-close">${ic('x')} Uždaryti</button></div><div id="cc-host"></div></div>`;
+  document.body.appendChild(m);
+  const prevFocus = document.activeElement;
+  CREATOR = K.mount($('#cc-host'), creatorOpts(false));
+  avStatus();
+  const close = ()=>{ CREATOR = null; m.remove(); flushAv(); if(prevFocus && prevFocus.focus) prevFocus.focus(); applyMine(); if(RD && viewKey.startsWith('review')) renderReview(RD); else if(RD && viewKey.startsWith('end')) renderEnd(RD); };
+  $('#cc-close').onclick = close;
+  m.addEventListener('keydown', e=>{ if(e.key==='Escape') close(); });
+  m.addEventListener('click', e=>{ if(e.target===m) close(); });
+  $('#cc-close').focus();
+}
+function creatorOpts(withReady){
+  return {
+    cfg: MYAV, initial: AVINIT, seed: ME.id, name: ME.name, idNo: badgeNo(), unlocked: unlocks(),
+    title: 'Tyrėjo kortelė', dateT: new Date().toLocaleDateString('lt-LT'),
+    opTag: tagOp(S && S.round ? S.round.n + (withReady?1:0) : 1), detTag: tagDet(), ready: withReady && MYREADY,
+    onChange: c=>{ setMyAv(c); if(withReady) updLobby(); },
+    onSave: c=>{ setMyAv(c); flushAv().then(()=>toast(AV_OK===false ? 'Personažas išsaugotas šiame įrenginyje.' : 'Personažas išsaugotas.')); },
+    onReady: withReady ? (on, c)=>{ MYAV = AV.sanitize(c, ME.id); MYREADY = on; applyMine(); queueAvSave(0); updLobby(); if(on) toast('Pažymėjai, kad esi pasiruošęs(-usi). Personažą dar gali keisti, kol mokytojas pradės žaidimą.'); } : null,
+    note: 'Personažas išsaugomas automatiškai. Nereikia jokių tikrų nuotraukų ar asmens duomenų: tai tik tavo žaidimo veikėjas.'
+  };
+}
+
+
 function phaseNow(){
   if(!S) return 'loading';
   const r = S.round, t = now();
@@ -683,13 +847,19 @@ function poll(){
   clearTimeout(pollT);
   if(busy){ pollT=setTimeout(poll, 1000); return; }
   busy = true;
-  api('getState').then(s=>{
+  // laukiamajame viena užklausa grąžina ir žaidimo būseną, ir kitų žaidėjų personažus
+  const inLobby = ME && AV_OK!==false && (!S || phaseNow()==='lobby');
+  const req = inLobby ? api('lobby', ME.id, AVS.ver).then(r=>{ AV_OK = true; if(r.players && r.state.gameId===ME.gameId) applyRoster(r.players, r.ver); return r.state; })
+                      : api('getState');
+  req.catch(e=>{ if(e===OLD_SERVER){ AV_OK=false; return api('getState'); } throw e; }).then(s=>{
     S = s; busy = false;
-    if(ME && s.gameId !== ME.gameId){ ss.del('apg-me'); ME=null; toast('Mokytojas pradėjo naują žaidimą. Prisijunk iš naujo.'); }
+    if(ME && AV_OK!==false && s.av!==undefined && (s.av+':'+s.pc)!==AVS.ver && phaseNow()!=='lobby') refreshRoster();
+    if(ME && AV_OK===null && s.av===undefined) AV_OK = false;
+    if(ME && s.gameId !== ME.gameId){ ss.del('apg-me'); ME=null; MYAV=null; AVS.ver=''; AVS.list=[]; AVS.byId={}; AVS.byName={}; toast('Mokytojas pradėjo naują žaidimą. Prisijunk iš naujo.'); }
     if(!ME){ if(viewKey!=='join') renderJoin(); }
-    else route();
+    else { if(!MYAV) loadMyAv(); route(); if(phaseNow()==='lobby') updLobby(); if(avDirty && !avSending) flushAv(); }
     const ph = phaseNow();
-    pollT = setTimeout(poll, ph==='wait' ? 1500 : ph==='write' ? 2000 + Math.random()*800 : 3500 + Math.random()*1500);
+    pollT = setTimeout(poll, ph==='wait' ? 1500 : ph==='write' ? 2000 + Math.random()*800 : ph==='lobby' ? 2600 + Math.random()*1200 : 3500 + Math.random()*1500);
   }).catch(e=>{ busy=false; toast(String(e)); pollT=setTimeout(poll, 5000); });
 }
 
@@ -700,6 +870,8 @@ function route(){
   const was = prevPh; prevPh = ph;
   viewKey = key;
   RD = null;
+  if(was==='lobby' && ph!=='lobby'){ CREATOR = null; flushAv(); const m=$('#cc-modal'); if(m) m.remove(); }
+  if(!$('#cc-modal')) CREATOR = null;
   const n = S.round ? S.round.n : 0;
   if(ph==='write'){ setMode('scam'); renderWrite(); if(was!=='write') playFx('toScam', n); }
   else if((ph==='wait'||ph==='guess') && was==='write'){
@@ -765,7 +937,7 @@ function renderJoin(){
     </div>
     <div class="doc folder reveal" style="animation-delay:.1s"><span class="tab">Įstojimo forma</span><svg class="clip" aria-hidden="true"><use href="#i-clip"/></svg>
       <div class="row" style="margin-bottom:16px"><h2>Prisijunk prie skyriaus</h2><span class="spacer"></span><span class="stamp dim" style="font-size:15px">Nauja</span></div>
-      <label class="fld"><span style="color:var(--ink2)">Žaidimo kodas</span><input class="code-in" id="j-code" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(code)}" placeholder="0000" style="background:#fff8;color:var(--ink);border-color:#0005"></label>
+      <label class="fld"><span style="color:var(--ink2)">Žaidimo kodas</span><input type="text" class="code-in" id="j-code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="${esc(code)}" placeholder="0000" style="background:#fff8;color:var(--ink);border-color:#0005"></label>
       <label class="fld"><span style="color:var(--ink2)">Tavo vardas</span><input type="text" id="j-name" maxlength="30" autocomplete="given-name" placeholder="pvz., Ieva K." style="background:#fff8;color:var(--ink);border-color:#0005"></label>
       <button class="btn pri lg full" id="j-go">Gauti pažymėjimą</button>
       <p class="small muted" style="margin:14px 0 0">Kodą ir QR kodą rodo mokytojas.${REMOTE?'':' Peržiūros režimas: žaidimas veikia tik šioje naršyklėje (<a href="?mokytojas">?mokytojas</a>, PIN 1234).'}</p>
@@ -776,7 +948,8 @@ function renderJoin(){
       b.disabled=false;
       if(r.error){ toast(r.error); return; }
       ME = {id:r.id, name:r.name, gameId:r.gameId}; ss.set('apg-me', ME);
-      if(r.back) toast('Sveikas sugrįžęs, '+r.name+'!');
+      MYAV = null; AVS.ver = ''; loadMyAv(); flushAv();
+      if(r.back) toast('Su sugrįžimu, '+r.name+'!');
       viewKey=''; poll();
     }).catch(e=>{ b.disabled=false; toast(String(e)); });
   };
@@ -795,18 +968,35 @@ function flowHtml(){
   <div class="pts" style="margin-top:12px"><span><b>+100</b>atpažinai apgavystę</span><span><b>+100</b>tavo žinutė suklaidino</span><span><b>+20</b>pateikei žinutę</span></div>`;
 }
 function renderLobby(){
-  app.innerHTML = `<div class="cols c-r">
-    <div class="stack">
-      <div class="row"><span class="blink ok"></span><span class="kicker">Ryšys su vadovybe aktyvus · laukiama pirmos užduoties</span></div>
-      <h1>Sveikas, ${esc(ME.name)}</h1>
-      <p style="max-width:60ch">Kai mokytojas paleis pirmą bylą, ekranas pasikeis savaime. Kol kas susipažink su darbo eiga.</p>
-      ${flowHtml()}
-      <h3 style="margin-top:26px">Bylų lenta</h3>
-      ${caseBoard(S.played||[], null)}
+  if(!MYAV) loadMyAv();
+  app.innerHTML = `<div class="stack">
+    <div class="lobby-top">
+      <div><div class="row"><span class="blink ok"></span><span class="kicker">Skyriaus laukiamasis · žaidimo kodas ${esc(S.code)}</span></div>
+        <h1 style="margin-top:8px">Sukurk savo tyrėją, ${esc(ME.name)}</h1>
+        <p class="muted" style="margin:8px 0 0;max-width:62ch">Kol renkasi kiti, susikurk personažą. Jis lydės tave visą žaidimą: slaptose operacijose taps apgaviku, o bylose – detektyvu. Kai būsi pasiruošęs(-usi), paspausk „Esu pasiruošęs(-usi)“.</p></div>
+      <div class="counters" aria-live="polite"><div><div class="v" id="lb-n">0</div><div class="k">prisijungė</div></div><div><div class="v"><span id="lb-r">0</span><span class="muted" style="font-size:18px"> / <span id="lb-n2">0</span></span></div><div class="k">pasiruošę</div><div class="readybar" id="lb-bar" aria-hidden="true"></div></div></div>
     </div>
-    <div class="stack sticky-col">${idCard(true)}
-      <p class="note-line">${ic('alert')}<span>Tai mokomoji simuliacija. Visos įmonės, paskyros ir adresai išgalvoti. Nenaudok tikrų žmonių vardų, telefono numerių ar tikrų nuorodų.</span></p></div>
+    <div id="creator"></div>
+    <div class="row" style="align-items:flex-end"><div><div class="kicker">Skyriaus būstinė</div><h2 style="margin-top:4px">Detektyvų susirinkimas</h2></div><span class="spacer"></span><span class="small muted" id="lb-wait">Žaidimą pradės mokytojas.</span></div>
+    <div class="hqroom" id="lb-room" role="list" aria-label="Prisijungę žaidėjai"></div>
+    <details class="panel"><summary>Kaip vyks žaidimas</summary><div style="margin-top:14px">${flowHtml()}</div></details>
+    <p class="note-line">${ic('alert')}<span>Tai mokomoji simuliacija. Visos įmonės, paskyros ir adresai išgalvoti. Nenaudok tikrų žmonių vardų, telefono numerių ar tikrų nuorodų.</span></p>
   </div>`;
+  CREATOR = K.mount($('#creator'), creatorOpts(true));
+  avStatus();
+  updLobby();
+}
+// Atnaujina skaitiklius ir bendrą erdvę (be redaktoriaus perkrovimo)
+function updLobby(){
+  if(!viewKey.startsWith('lobby') || !$('#lb-room')) return;
+  applyMine();
+  const list = AVS.list.slice().sort((a,b)=> (a.id===ME.id?-1:b.id===ME.id?1:0) || String(a.name).localeCompare(String(b.name),'lt'));
+  const n = AV_OK===false ? Math.max(S.pc||0, 1) : list.length, r = list.filter(p=>p.ready).length;
+  $('#lb-n').textContent = n; $('#lb-n2').textContent = n; $('#lb-r').textContent = AV_OK===false ? (MYREADY?1:0) : r;
+  $('#lb-bar').innerHTML = Array.from({length:Math.min(n,40)}, (_,i)=>`<i class="${i < (AV_OK===false?(MYREADY?1:0):r) ? 'on' : ''}"></i>`).join('');
+  K.board($('#lb-room'), AV_OK===false ? list.filter(p=>p.id===ME.id) : list, ME.id,
+    AV_OK===false ? {waitingNote:'Kitų žaidėjų personažai matysis, kai mokytojas atnaujins serverį (Code.gs).'} : (list.length<2 ? {waitingNote:'Laukiama kitų detektyvų…'} : {}));
+  const w = $('#lb-wait'); if(w) w.textContent = r && r===n ? 'Visi pasiruošę. Laukiama, kol mokytojas pradės žaidimą.' : 'Žaidimą pradės mokytojas.';
 }
 
 /* ---------- 1. APGAVIKO REŽIMAS: rašymas ---------- */
@@ -846,6 +1036,9 @@ function renderWrite(){
         </div>
       </div>
       <div class="stack sticky-col">
+        ${MYAV?`<div class="doc reveal agent" style="padding:12px 14px"><div class="row" style="gap:14px;flex-wrap:nowrap">
+          <div style="width:96px;flex:none">${K.box(MYAV, {mode:'scam', anim:true, tag:opNo(r.n), label:'Tavo personažas apgaviko vaidmenyje'})}</div>
+          <div style="min-width:0"><div class="kicker">Agento kortelė</div><div class="disp" style="font-size:22px;text-transform:uppercase;margin:4px 0;word-break:break-word">${esc(ME.name)}</div><div class="small muted">Vaidmuo: apgavikas · ${opNo(r.n)}</div><div class="small muted">Tapatybė: ${redact(64)}</div></div></div></div>`:''}
         <div class="reveal" style="animation-delay:.12s"><div class="kicker" style="margin-bottom:8px">${ic('eye')} Taip žinutę matys taikinys</div><div id="w-prev"></div></div>
         <div class="doc reveal" style="animation-delay:.18s;padding:18px 20px">
           <div class="row" style="margin-bottom:8px"><span class="kicker">Metodų archyvas</span><span class="spacer"></span><span class="stamp" style="font-size:13px;border-width:2px">Konfidencialu</span></div>
@@ -939,7 +1132,7 @@ function renderGuessOrResult(d){
         <button class="btn full ${notes.pick===i?'acc':''}" data-p="${i}" aria-pressed="${notes.pick===i}">${ic('flag')} ${notes.pick===i?'Pažymėta kaip apgavystė':'Žymėti kaip apgavystę'}</button>
       </div>`).join('')}
       <aside class="notes deal" aria-label="Tyrėjo užrašai">
-        <h3>Tyrėjo užrašai</h3>
+        <div class="row" style="gap:10px;flex-wrap:nowrap">${MYAV?K.mini(MYAV,{size:'md', mode:'det', label:'Tavo personažas detektyvo vaidmenyje'}):''}<div><h3>Tyrėjo užrašai</h3><div class="small" style="color:var(--ink2)">${esc(ME.name)} · ${tagDet()}</div></div></div>
         <div class="stepn">${ic(notes.pick===null?'search':'check')} 1. Įtariamas įrodymas</div>
         <div id="n-pick" class="small">${notes.pick===null?'Dar nepasirinkai. Spausk „Žymėti kaip apgavystę“.':'Įrodymas <b>'+'AB'[notes.pick]+'</b>'}</div>
         <div class="stepn">${ic('eye')} 2. Pastebėti požymiai <span style="text-transform:none;letter-spacing:0;font-weight:400">(nebūtina, +XP)</span></div>
@@ -1047,7 +1240,7 @@ function resultHtml(d){
   ].join('');
   return `<div class="doc folder reveal"><span class="tab">${caseNo(d.n)} · išvada</span>
       <div class="row" style="align-items:flex-start;gap:16px">
-        <div style="flex:1;min-width:240px"><div class="kicker">Tyrėjas: ${esc(ME.name)} · ${badgeNo()}</div><h2 style="margin:6px 0 10px">${esc(Sx.t)}</h2><p style="margin:0">${summary}</p></div>
+        <div style="flex:1;min-width:240px"><div class="kicker row" style="gap:8px">${MYAV?K.mini(MYAV,{mode:'det'}):''}<span>Tyrėjas: ${esc(ME.name)} · ${badgeNo()}</span></div><h2 style="margin:6px 0 10px">${esc(Sx.t)}</h2><p style="margin:0">${summary}</p></div>
         ${verdictStamp(res)}
       </div>
       <hr>
@@ -1072,7 +1265,7 @@ function resultHtml(d){
         <span class="verdict ${isScam?'scam':'real'}">${ic(isScam?'alert':'check')} ${isScam?'Apgavystė':'Tikra'}</span></div>
       ${res.pick===i?`<div class="small mono muted">← tavo išvada</div>`:''}
       ${phone(A.sit, msgOf(A.sit,o))}
-      ${isScam ? `<div class="why scam"><b>${res.author?'Autorius: '+esc(res.author):'Archyvinis pavyzdys'}</b>${A.declared.length?`<div class="chips" style="margin-top:8px">${tacChips(A.declared, A.hits)}</div>`:'<div class="small muted" style="margin-top:4px">Autorius manipuliacijos būdų nenurodė.</div>'}</div>`
+      ${isScam ? `<div class="why scam"><b class="row" style="gap:8px">${res.author?K.mini(avOf(null,res.author),{mode:'scam'})+' Autorius: '+esc(res.author):'Archyvinis pavyzdys'}</b>${A.declared.length?`<div class="chips" style="margin-top:8px">${tacChips(A.declared, A.hits)}</div>`:'<div class="small muted" style="margin-top:4px">Autorius manipuliacijos būdų nenurodė.</div>'}</div>`
                : `<div class="why"><b>Kodėl tai tikra žinutė?</b><br>${esc(legit.why||'')}</div>`}
     </div>`; }).join('')}</div>`;
 }
@@ -1093,14 +1286,14 @@ function mineHtml(d){
   if(!d.mine || !String(d.mine.text||'').trim()) return `<div class="panel">${head}<p style="margin:0">Šioje operacijoje žinutės nepateikei.</p></div>`;
   if(d.mine.rejected) return `<div class="panel">${head}<p style="margin:0">Mokytojas tavo žinutę sustabdė, todėl ji taškų neatnešė.</p></div>`;
   const rs = d.mineRes||[];
-  const lines = rs.length ? rs.map(x=>`<div class="evline">${x.fooled?ic('mask')+`<span><b>${esc(x.receiver)}</b> patikėjo tavo žinute. <span class="mono">+100</span></span>`:x.answered?ic('search')+`<span><b>${esc(x.receiver)}</b> atpažino apgavystę.</span>`:ic('clock')+`<span><b>${esc(x.receiver)}</b> nespėjo pateikti išvados.</span>`}</div>`).join('') : '<p class="small muted">Tavo žinutės šįkart niekas negavo.</p>';
+  const lines = rs.length ? rs.map(x=>`<div class="evline" style="align-items:center">${K.mini(avOf(null,x.receiver),{mode:'det'})}${x.fooled?`<span><b>${esc(x.receiver)}</b> patikėjo tavo žinute. <span class="mono">+100</span></span>`:x.answered?`<span><b>${esc(x.receiver)}</b> atpažino apgavystę.</span>`:`<span><b>${esc(x.receiver)}</b> nespėjo pateikti išvados.</span>`}</div>`).join('') : '<p class="small muted">Tavo žinutės šįkart niekas negavo.</p>';
   return `<div class="panel">${head}<div class="cols c-2" style="gap:18px"><div>${phone(sit, d.mine)}</div><div>${lines}
     <p class="small muted" style="margin-top:12px">Jei kas nors patikėjo, pagalvok: kuris tavo žinutės triukas suveikė ir kaip jį atpažinti tikrame gyvenime?</p></div></div></div>`;
 }
 function topHtml(d, n){
   const me = d.me;
   return `<div class="panel"><div class="panel-h">${ic('medal')}<b>Skyriaus lenta</b></div><table class="tbl"><thead><tr><th>#</th><th>Detektyvas</th><th class="n">Taškai</th></tr></thead><tbody>
-    ${(d.top||[]).slice(0,n).map(x=>`<tr class="${me&&x.name===me.name?'me':''}"><td class="mono">${x.rank}</td><td>${esc(x.name)}</td><td class="n"><b>${x.score}</b></td></tr>`).join('')}
+    ${(d.top||[]).slice(0,n).map(x=>`<tr class="${me&&x.name===me.name?'me':''}"><td class="mono">${x.rank}</td><td><span class="row" style="gap:8px;flex-wrap:nowrap">${K.mini(avOf(null,x.name))}<span>${esc(x.name)}</span></span></td><td class="n"><b>${x.score}</b></td></tr>`).join('')}
     </tbody></table>${me?`<p class="small" style="margin:12px 0 0">Tavo vieta: <b>${me.rank}</b> iš ${d.count} · <b>${me.score}</b> tšk. · atpažinai ${me.correct} iš ${me.got}, suklaidinai ${kart(me.fooled)}</p>`:''}</div>`;
 }
 function renderReview(d){
@@ -1108,40 +1301,53 @@ function renderReview(d){
   app.innerHTML = `<div class="stack">
     <div class="row"><span class="kicker">${caseNo(d.n)} · aptarimas su klase</span><span class="spacer"></span><span class="row small muted" style="gap:6px"><span class="blink ok"></span>Laukiama kitos bylos</span></div>
     ${d.pair ? resultHtml(d) : `<div class="doc"><h2>${esc(SITS[sit].t)}</h2><p style="margin:8px 0 0">Šioje byloje įrodymų negavai.</p></div>`}
-    <div class="cols c-w">${mineHtml(d)}<div class="stack">${topHtml(d,5)}${idCard(false)}</div></div>
+    <div class="cols c-w">${mineHtml(d)}<div class="stack">${topHtml(d,5)}${idCard(false)}<button class="btn" id="edit-av">${ic('user')} Keisti personažą</button></div></div>
     <h3>Bylų lenta</h3>${caseBoard(S.played||[], null, {recs:recs()})}
   </div>`;
   if(d.pair) bindSafe(d);
+  const eb=$('#edit-av'); if(eb) eb.onclick=openCreator;
 }
 
 /* ---------- pabaiga: galutinė tyrimų ataskaita ---------- */
 function rulesList(){ return `<div class="doc"><div class="kicker" style="margin-bottom:6px">Priedas</div><h2>10 taisyklių, kurios apsaugos tavo pinigus</h2><ol style="margin:14px 0 0;padding-left:22px">${SITS.map(s=>`<li style="margin:6px 0"><b>${esc(s.t)}.</b> ${esc(s.rule)}</li>`).join('')}</ol>
   <hr><p class="small" style="margin:0"><b>Jei vis dėlto apgavo:</b> iškart skambink į banką ir užblokuok kortelę, pakeisk slaptažodžius ir pranešk policijai (112 arba epolicija.lt). Nesigėdyk – sukčiai apgauna ir suaugusiuosius.</p>${sources()}</div>`; }
+// Laimėtojų podiumas: list – [{name, score, id?}] pagal vietą
+function podiumHtml(list, getAv){
+  const top = list.slice(0,3);
+  if(!top.length) return '';
+  return `<div class="podium" role="list" aria-label="Laimėtojų podiumas">${top.map((x,i)=>`<div class="pl p${i+1}" role="listitem">
+    ${K.box(getAv(x), {mode:'det', anim:true, label:(i+1)+' vieta: '+x.name})}
+    <div class="nm">${esc(x.name)}</div><div class="sc">${x.score} tšk.</div><div class="blk">${x.rank||i+1}</div></div>`).join('')}</div>`;
+}
 function renderEnd(d){
   const me = d.me, p = profile();
   const rows = p.list.map(r=>`<tr><td class="mono">${pad(r.n)}</td><td>${esc(SITS[r.sit]?SITS[r.sit].t:'')}</td><td>${r.correct?ic('check')+' Išspręsta':r.answered?ic('x')+' Neišspręsta':ic('clock')+' Be išvados'}</td><td class="n">${(r.hits||[]).length}</td><td>${r.safe===true?ic('shield')+' Saugu':r.safe===false?'Rizikinga':'—'}</td><td class="n">${xpOf(r)}</td></tr>`).join('');
   app.innerHTML = `<div class="stack">
     <div class="kicker">Žaidimas baigtas</div>
     <h1>Galutinė tyrimų ataskaita</h1>
+    ${(d.top||[]).length?`<div class="panel"><div class="panel-h">${ic('medal')}<b>Geriausi skyriaus detektyvai</b></div>${podiumHtml(d.top, x=>avOf(null,x.name))}</div>`:''}
     <div class="cols c-r">
       <div class="stack">
         <div class="doc folder"><span class="tab">Asmens byla · ${badgeNo()}</span>
           <div class="row" style="align-items:flex-start">
-            <div style="flex:1;min-width:220px"><div class="kicker">Detektyvas</div><h2 style="font-size:32px;margin:4px 0 8px">${esc(ME.name)}</h2>
-              <p style="margin:0">Suteiktas rangas: <b>${esc(p.rank.t)}</b>${me?` · ${me.rank} vieta iš ${d.count}`:''}</p></div>
+            ${MYAV?`<div style="width:120px;flex:none">${K.box(MYAV,{mode:'det', anim:true, cls:'framed', tag:tagDet(), label:'Tavo personažas'})}</div>`:''}
+            <div style="flex:1;min-width:200px"><div class="kicker">Detektyvas</div><h2 style="font-size:32px;margin:4px 0 8px">${esc(ME.name)}</h2>
+              <p style="margin:0">Suteiktas rangas: <b>${esc(p.rank.t)}</b>${me?` · ${me.rank} vieta iš ${d.count}`:''}</p>
+              <button class="btn sm no-print" id="edit-av" style="margin-top:12px">${ic('user')} Keisti personažą</button></div>
             <span class="stamp big land">${esc(p.rank.t)}</span>
           </div>
           <hr>
           <div class="kpis" style="border-color:#0002">${[
             [me?me.score:0,'taškų'],[me?me.correct+' / '+me.got:'—','išspręstų bylų'],[p.list.reduce((s,r)=>s+(r.hits||[]).length,0),'pastebėtų požymių'],[me?me.fooled:0,'kartų suklaidinai kitus']
           ].map(k=>`<div class="kpi" style="border-color:#0002"><div class="v">${k[0]}</div><div class="k" style="color:var(--ink2)">${k[1]}</div></div>`).join('')}</div>
-          ${rows?`<table class="tbl" style="margin-top:16px"><thead><tr><th>Byla</th><th>Situacija</th><th>Išvada</th><th class="n">Požymiai</th><th>Veiksmas</th><th class="n">XP</th></tr></thead><tbody>${rows}</tbody></table>`:''}
+          ${rows?`<div class="tblwrap"><table class="tbl" style="margin-top:16px"><thead><tr><th>Byla</th><th>Situacija</th><th>Išvada</th><th class="n">Požymiai</th><th>Veiksmas</th><th class="n">XP</th></tr></thead><tbody>${rows}</tbody></table></div>`:''}
         </div>
         ${rulesList()}
       </div>
       <div class="stack sticky-col">${idCard(true)}${topHtml(d,10)}</div>
     </div>
   </div>`;
+  const eb=$('#edit-av'); if(eb) eb.onclick=openCreator;
 }
 
 /* =========================================================
@@ -1221,6 +1427,23 @@ function tTick(){
   if(key!==tKey){ renderTeacher(); }
 }
 
+// Mokinių personažai mokytojo skyde
+function tAv(id, name){
+  const r = (T.roster||[]).find(x=>x.id===id) || (T.roster||[]).find(x=>String(x.name).toLowerCase()===String(name||'').toLowerCase());
+  return AV.sanitize(r ? r.av : null, r ? r.id : (id||name||'x'));
+}
+function tLobbyPanel(ph){
+  const ro = T.roster;
+  if(!ro) return `<div class="panel"><div class="panel-h">${ic('user')}<b>Laukiamasis</b></div><p class="small" style="margin:0">${ic('alert')} Serveryje įdiegta sena Code.gs versija, todėl mokinių personažų ir pasiruošimo nesimato. Žaidimas veikia kaip anksčiau. Atnaujink Code.gs (žr. DIEGIMAS.md), kad matytum laukiamąjį.</p></div>`;
+  const nowT = T.state.now || Date.now();
+  const ready = ro.filter(x=>x.ready).length, online = ro.filter(x=>x.seen && nowT-x.seen < 20000).length;
+  const list = ro.slice().sort((a,b)=>(b.ready-a.ready)||String(a.name).localeCompare(String(b.name),'lt'));
+  return `<div class="panel"><div class="panel-h">${ic('user')}<b>Laukiamasis: mokinių personažai</b><span class="spacer"></span>${ready} / ${ro.length} pasiruošę</div>
+    <div class="kpis" style="margin-bottom:14px"><div class="kpi"><div class="v">${ro.length}</div><div class="k">prisijungė</div></div><div class="kpi"><div class="v">${ready}</div><div class="k">pasiruošę</div></div><div class="kpi"><div class="v">${online}</div><div class="k">šiuo metu laukiamajame</div></div></div>
+    ${ro.length?`<div class="troom ${ro.length>16?'lite':''}">${list.map(x=>{ const on = x.seen && nowT-x.seen < 20000; return `<div class="tp ${on||x.ready?'':'off'}">${K.box(AV.sanitize(x.av, x.id), {crop:'head', anim:ph==='lobby' && ro.length<=24, label:'Mokinio '+x.name+' personažas'})}<div class="nm">${esc(x.name)}</div>
+      <div class="s ${x.ready?'ok':''}">${x.ready?ic('check')+' pasiruošė':on?ic('pen')+' kuria personažą':ic('clock')+' neprisijungęs'}</div></div>`; }).join('')}</div>`:'<p class="small muted" style="margin:0">Kol kas niekas neprisijungė. Parodyk mokiniams QR kodą.</p>'}
+    <p class="small muted" style="margin:12px 0 0">Žaidimą gali pradėti bet kada, net jei ne visi pasiruošę. Mokiniai, kurie nespėjo susikurti personažo, žais su atsitiktiniu arba iki tol sukurtu personažu.</p></div>`;
+}
 function renderTeacher(){
   if(!T) return;
   setMode('hq');
@@ -1248,7 +1471,8 @@ function renderTeacher(){
       let st = `<span class="st">${x.correct}/${x.got}</span>`;
       if(ph==='write') st = submitted.has(x.name) ? `<span class="st done">${ic('check')} pateikė</span>` : `<span class="st">${ic('pen')} rašo</span>`;
       else if(ph==='guess') st = waiting.has(x.name) ? `<span class="st">${ic('search')} tiria</span>` : `<span class="st done">${ic('check')} išvada</span>`;
-      return `<li>${ic('user')}<span>${esc(x.name)}</span>${st}</li>`; }).join('')}</ul>`
+      if(ph==='lobby' && T.roster){ const rr=T.roster.find(y=>y.id===x.id); st = rr&&rr.ready ? `<span class="st done">${ic('check')} pasiruošė</span>` : `<span class="st">${ic('pen')} kuria</span>`; }
+      return `<li>${K.mini(tAv(x.id,x.name), {mode: ph==='write'?'scam':(ph==='guess'||ph==='wait')?'det':'neutral'})}<span>${esc(x.name)}</span>${st}</li>`; }).join('')}</ul>`
     : '<p class="small muted" style="margin:0">Kol kas niekas neprisijungė. Parodyk mokiniams QR kodą.</p>';
 
   const aside = `<aside class="stack no-print">
@@ -1299,7 +1523,7 @@ function renderTeacher(){
   const subsHtml = c ? `<div class="panel"><div class="panel-h">${ic('eye')}<b>${showFooled?'Perimtos žinutės ir rezultatai':'Perimtos žinutės'}</b><span class="spacer"></span>${subs.length}</div>
     <p class="small muted">${ph==='write'?'Žinutes matai tik tu. Netinkamą žinutę sustabdyk – jos gavėjas gaus archyvinį pavyzdį.':showFooled?'Viršuje – žinutės, kurios suklaidino daugiausia. Jas verta aptarti su klase.':''}</p>
     ${subs.length?subs.map(m=>`<div class="intercept ${m.rejected?'rej':''}">
-      <div class="row" style="gap:8px"><b>${esc(m.author)}</b>${m.rejected?`<span class="tagl dim">${ic('stop')} sustabdyta</span>`:''}${showFooled&&!m.rejected?(m.fooled.length?`<span class="tagl bad">${ic('alert')} suklaidino: ${m.fooled.map(esc).join(', ')}</span>`:'')+(m.spotted.length?`<span class="tagl ok">${ic('check')} atpažino: ${m.spotted.map(esc).join(', ')}</span>`:''):''}<span class="spacer"></span>
+      <div class="row" style="gap:8px">${K.mini(tAv(m.aid,m.author),{mode:'scam'})}<b>${esc(m.author)}</b>${m.rejected?`<span class="tagl dim">${ic('stop')} sustabdyta</span>`:''}${showFooled&&!m.rejected?(m.fooled.length?`<span class="tagl bad">${ic('alert')} suklaidino: ${m.fooled.map(esc).join(', ')}</span>`:'')+(m.spotted.length?`<span class="tagl ok">${ic('check')} atpažino: ${m.spotted.map(esc).join(', ')}</span>`:''):''}<span class="spacer"></span>
         <button class="btn sm ghost" data-rej="${esc(m.aid)}" data-f="${m.rejected?0:1}">${m.rejected?'Grąžinti':'Sustabdyti'}</button></div>
       <div class="small muted mono">${esc(m.sender)}${m.subject?' · '+esc(m.subject):''}</div>
       <div class="txt">${esc(m.text)}${m.link?'\n'+esc(m.link):''}</div>
@@ -1319,7 +1543,7 @@ function renderTeacher(){
 
   // --- suvestinės
   const board = `<div class="panel"><div class="panel-h">${ic('medal')}<b>Mokinių rezultatų suvestinė</b></div>${pl.length?`<table class="tbl"><thead><tr><th>#</th><th>Detektyvas</th><th class="n">Taškai</th><th class="n">Atpažino</th><th class="n">Suklaidino</th></tr></thead><tbody>
-    ${pl.map(x=>`<tr><td class="mono">${x.rank}</td><td>${esc(x.name)}</td><td class="n"><b>${x.score}</b></td><td class="n">${x.correct}/${x.got}</td><td class="n">${x.fooled}</td></tr>`).join('')}</tbody></table>`:'<p class="muted small" style="margin:0">Duomenų dar nėra.</p>'}</div>`;
+    ${pl.map(x=>`<tr><td class="mono">${x.rank}</td><td><span class="row" style="gap:8px;flex-wrap:nowrap">${K.mini(tAv(x.id,x.name))}<span>${esc(x.name)}</span></span></td><td class="n"><b>${x.score}</b></td><td class="n">${x.correct}/${x.got}</td><td class="n">${x.fooled}</td></tr>`).join('')}</tbody></table>`:'<p class="muted small" style="margin:0">Duomenų dar nėra.</p>'}</div>`;
   const maxF = Math.max(1, ...tstats.map(x=>x.fooled));
   const tacPanel = `<div class="panel"><div class="panel-h">${ic('alert')}<b>Dažniausiai nepastebėti požymiai</b></div>${tstats.length?tstats.slice(0,7).map(x=>`<div class="hbar"><span>${esc(TACTICS[x.t])}</span><i style="width:${Math.round(x.fooled/maxF*100)}%"></i><span class="n">${x.fooled}</span></div>`).join('')+'<p class="small muted" style="margin:10px 0 0">Kiek kartų žinutė su šiuo manipuliacijos būdu suklaidino detektyvą (pagal autorių pažymėtus būdus).</p>':'<p class="small muted" style="margin:0">Atsiras po pirmos bylos aptarimo.</p>'}</div>`;
 
@@ -1334,6 +1558,7 @@ function renderTeacher(){
       <div class="row"><div><div class="kicker">${new Date().toLocaleDateString('lt-LT')} · žaidimas ${esc(s.code)}</div><h2 style="margin-top:6px">${ph==='end'?'Tyrimas baigtas':'Tarpinė ataskaita'}</h2></div><span class="spacer"></span><button class="btn sm no-print" id="t-print">${ic('print')} Spausdinti</button></div>
       <hr>
       <div class="kpis" style="border-color:#0002">${[[T.hist.length,'ištirtų bylų'],[pl.length,'detektyvų'],[tot?Math.round(cor/tot*100)+' %':'—','apgavysčių atpažinta'],[tot-cor,'kartų suklaidinti']].map(k=>`<div class="kpi" style="border-color:#0002"><div class="v">${k[0]}</div><div class="k" style="color:var(--ink2)">${k[1]}</div></div>`).join('')}</div>
+      ${ph==='end' && pl.length ? `<div style="margin-top:18px">${podiumHtml(pl.map(x=>({name:x.name, score:x.score, rank:x.rank, id:x.id})), x=>tAv(x.id,x.name))}</div>` : ''}
       <div class="cols c-2" style="margin-top:16px">
         <div><div class="kicker" style="margin-bottom:6px">Bylos</div><table class="tbl"><tbody>${T.hist.map(h=>`<tr><td class="mono">${pad(h.n)}</td><td>${esc(SITS[h.sit].t)}</td><td class="n">${h.total?Math.round(h.correct/h.total*100):0} %</td></tr>`).join('')}</tbody></table></div>
         <div>
@@ -1351,6 +1576,7 @@ function renderTeacher(){
     <div class="stack">
       ${ph==='end'?report:''}
       ${opPanel}
+      ${ph==='lobby'?tLobbyPanel(ph):''}
       ${kpis}
       <div><h3 style="margin-bottom:10px">Aktyvių bylų lenta</h3>${caseBoard(played, ph==='write'||ph==='wait'||ph==='guess'?sitIdx:null, {hist:T.hist, reveal:true})}</div>
       ${subsHtml}
@@ -1377,6 +1603,7 @@ function renderTeacher(){
 /* =========================================================
    PALEIDIMAS
    ========================================================= */
+AV.defs();
 if(IS_TEACHER){ document.title = 'Tyrimų valdymo centras · Apgavystė ar tiesa?'; startTeacher(); }
 else startStudent();
 </script>

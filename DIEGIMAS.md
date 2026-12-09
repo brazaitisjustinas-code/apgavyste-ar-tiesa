@@ -16,6 +16,9 @@ Failai:
 - `situacijos.js` – 10 situacijų tekstai: tikros žinutės, patarimai, taisyklės. Tekstus taisyk čia.
 - `iliustracijos.js` – 10 situacijų iliustracijų (SVG). Spalvos keičiasi pagal režimą.
 - `variklis.js` – žaidimo logika (ta pati ir serveryje).
+- `avatarai.js` – modulinė personažų sistema: visi personažo elementai (SVG sluoksniai), spalvos ir vaidmenų (apgaviko, detektyvo) atributai.
+- `kurejas.js` – personažo redaktorius ir laukiamojo „būstinė“.
+- `personazai.css` – personažų, redaktoriaus ir laukiamojo išvaizda bei animacijos.
 
 Detektyvo rangai, pasiekimai, pažymėti požymiai ir saugaus veiksmo pasirinkimai skaičiuojami mokinio naršyklėje, todėl serverio (`Code.gs`) jiems keisti nereikia. Taškų sistema ir lyderių lentelė lieka serveryje kaip anksčiau.
 - `config.js` – serverio adresas.
@@ -36,9 +39,20 @@ Detektyvo rangai, pasiekimai, pažymėti požymiai ir saugaus veiksmo pasirinkim
    ```
    Spausk **Commit changes**. Po 1–2 min. žaidimas veiks.
 
+## Personažai ir laukiamasis
+Prisijungęs mokinys patenka į laukiamąjį: susikuria personažą (17 kategorijų, pvz., 19 šukuosenų, 19 aprangų, 13 galvos apdangalų), mato kitų prisijungusių personažus ir pažymi „Esu pasiruošęs(-usi)“. Mokytojo skyde matosi, kiek prisijungė ir kiek pasiruošę. Žaidimą galima pradėti bet kada: kas nespėjo, žais su atsitiktiniu arba iki tol sukurtu personažu.
+
+- Personažas saugomas kaip mažas JSON objektas (elementų pavadinimai ir spalvos), ne kaip paveikslėlis. Lentelėje jis atsiras naujame lape „Personažai“.
+- Rašymo metu personažas tampa apgaviku (tamsus paltas, gobtuvas, operacijos numeris), tyrimo metu – detektyvu (paltas, pažymėjimas, didinamasis stiklas). Veido bruožai nesikeičia.
+- Atrakinami elementai (tyrėjo pažymėjimas, skrybėlė, paltai, eksperto fonas) yra tik išvaizda ir galioja vieno žaidimo metu.
+- Tikrų nuotraukų ar papildomų duomenų nereikia.
+- Kol serveryje senas `Code.gs`, žaidimas veikia kaip anksčiau: personažą mokinys mato tik savo ekrane, o kitų personažų ir pasiruošimo nesimato.
+
+**Kad personažai matytųsi visiems, atnaujink serverį:** Apps Script atsidaryk `Code.gs`, nukopijuok savo PIN eilutę, ištrink visą turinį ir įklijuok naują projekto failą `Code.gs`, tada vėl įrašyk savo PIN. Spausk 💾, tada **Diegti → Tvarkyti diegimus → ✏️ → Versija: nauja versija → Diegti**. Adresas (`/exec`) nesikeičia, `config.js` keisti nereikia.
+
 ## 2. Žaidimas pamokoje
 - **Mokytojo skydas:** `https://brazaitisjustinas-code.github.io/apgavyste-ar-tiesa/?mokytojas`, įvesk PIN.
-- **Mokiniai** nuskenuoja QR kodą skyde arba atsidaro adresą ir įveda 4 skaitmenų kodą bei vardą.
+- **Mokiniai** nuskenuoja QR kodą skyde arba atsidaro adresą ir įveda 4 skaitmenų kodą bei vardą. Laukdami jie kuria personažus, o skyde matai, kiek jau pasiruošę.
 - Skyde pasirink situaciją (pagal nutylėjimą – kita nežaista), rašymo ir spėjimo laiką ir spausk **Pradėti situaciją**.
 - Jei visi parašė anksčiau, spausk **Baigti rašymą** (mokiniams lieka 5 s). Spėjimą irgi galima baigti anksčiau.
 - Rašymo metu skyde matai visas žinutes. Netinkamą žinutę gali **Atmesti**: jos gavėjas gaus sistemos pavyzdį, o autorius taškų negaus.
@@ -46,11 +60,11 @@ Detektyvo rangai, pasiekimai, pažymėti požymiai ir saugaus veiksmo pasirinkim
 - Po 10 situacijų spausk **Baigti žaidimą**: mokiniai pamatys savo vietą, lyderius ir 10 taisyklių atmintinę.
 - **Naujas žaidimas** sukuria naują kodą. Senų žaidimų duomenys lieka lentelėje (stulpelis „žaidimo id“).
 
-Duomenys kaupiami lentelės lapuose „Žaidėjai“, „Žinutės“ ir „Spėjimai“.
+Duomenys kaupiami lentelės lapuose „Žaidėjai“, „Personažai“, „Žinutės“ ir „Spėjimai“.
 
 ## Peržiūra be serverio
 Kol `config.js` adresas tuščias, žaidimas veikia peržiūros režimu vienoje naršyklėje: mokytojo skydas su `?mokytojas` (PIN 1234), o mokinių langus atsidaryk kituose skirtukuose. Tinka išbandyti žaidimą prieš pamoką.
 
 ## Kai keisi failus
-- Pakeitei `situacijos.js` ar `index.html`: užtenka įkelti į GitHub.
+- Pakeitei `situacijos.js`, `index.html`, `avatarai.js`, `kurejas.js` ar `personazai.css`: užtenka įkelti į GitHub (index.html faile padidink `?v=` skaičių, kad naršyklės neimtų senų failų).
 - Pakeitei `variklis.js`: tą patį turinį įklijuok ir į Apps Script `Code.gs` apačią (po eilute „Žemiau – žaidimo variklis“), tada **Tvarkyti diegimus → ✏️ → Versija: nauja versija → Diegti**.

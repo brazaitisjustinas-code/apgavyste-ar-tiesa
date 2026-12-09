@@ -2,6 +2,7 @@
    „Apgavystė ar tiesa?“ – 10 situacijų turinys.
    Kiekviena situacija turi 2 tikras (legit) žinutes ir 1 sistemos apgaulingą žinutę,
    kuri naudojama, kai žaidėjui neužtenka klasės draugų parašytų žinučių.
+   act – saugus veiksmas (pirmas) ir du nesaugūs, rodomi bylos išvadoje.
    Visos įmonės, paskyros ir adresai yra išgalvoti.
    ========================================================= */
 
@@ -68,7 +69,8 @@ window.SITS = [
       { sender: 'GintaroBank', text: 'Gintaro bankas: Jūsų sąskaita laikinai UŽBLOKUOTA dėl įtartinos veiklos. Kad neprarastumėte lėšų, per 30 min. patvirtinkite savo tapatybę.', link: 'gintaro-bankas-saugumas.com/patvirtinti',
         tactics: ['skuba', 'institucija', 'nuoroda', 'baime', 'duomenys'] }
     ],
-    rule: 'Bankas niekada neprašo slaptažodžių ir kodų. Nespausk nuorodų žinutėse.'
+    rule: 'Bankas niekada neprašo slaptažodžių ir kodų. Nespausk nuorodų žinutėse.',
+    act: ['Neatsakyti, nespausti nuorodos ir pačiam atsidaryti banko programėlę arba paskambinti numeriu nuo kortelės.', 'Paspausti nuorodą ir greitai patvirtinti tapatybę, kad sąskaita nebūtų uždaryta.', 'Atsakyti į SMS ir paklausti, ar žinutė tikra.']
   },
 
   /* 2 */ {
@@ -101,7 +103,8 @@ window.SITS = [
       { sender: 'SkubiSiunta', text: 'SkubiSiunta: jūsų siunta sulaikyta sandėlyje, nes nesumokėtas pristatymo mokestis (1,99 €). Sumokėkite per 24 val., kitaip siunta bus grąžinta siuntėjui:', link: 'skubisiunta-lt.delivery-pay.com',
         tactics: ['mazasuma', 'skuba', 'institucija', 'nuoroda'] }
     ],
-    rule: 'Net 1,99 € prašymas gali būti masalas tavo kortelės duomenims išvilioti.'
+    rule: 'Net 1,99 € prašymas gali būti masalas tavo kortelės duomenims išvilioti.',
+    act: ['Siuntos būseną patikrinti oficialioje programėlėje, pačiam įvedus sekimo numerį.', 'Sumokėti 1,99 €, nes suma maža ir rizika nedidelė.', 'Paspausti nuorodą ir tik pažiūrėti, ką ten prašo įvesti.']
   },
 
   /* 3 */ {
@@ -137,7 +140,8 @@ window.SITS = [
         text: 'Sveiki!\nMūsų dirbtinio intelekto robotas prekiauja kriptovaliutomis ir GARANTUOJA 30 % grąžą kas savaitę. Jokios rizikos! Mantas iš Kauno įnešė 200 € ir po mėnesio atsiėmė 820 €.\nLiko tik 5 vietos – registruokitės dar šiandien!', link: 'cryptomax-pro.io/pradeti',
         tactics: ['pelnas', 'fomo', 'skuba', 'kiti', 'nuoroda'] }
     ],
-    rule: 'Didelės „garantuotos“ grąžos nebūna. Tikrink, ar įmonė turi Lietuvos banko leidimą.'
+    rule: 'Didelės „garantuotos“ grąžos nebūna. Tikrink, ar įmonė turi Lietuvos banko leidimą.',
+    act: ['Patikrinti, ar įmonė turi Lietuvos banko leidimą ir nėra įspėjimų sąraše, o pažadų apie garantuotą pelną nesiimti.', 'Pervesti tik pusę sumos ir pažiūrėti, ar tikrai uždirbsi.', 'Užsiregistruoti greitai, kol dar liko vietų.']
   },
 
   /* 4 */ {
@@ -170,7 +174,8 @@ window.SITS = [
       { sender: 'Ugnė (naujas numeris)', text: 'Labas, čia aš, Ugnė! Pamečiau telefoną, čia mano naujas numeris 😭 Labai skubiai reikia 120 €, kortelė užblokuota, o šiandien turiu sumokėti už būrelį. Gal gali pervesti į mano mamos sąskaitą LT12 3456 7890 1234 5678? Tik niekam nesakyk, prašau, rytoj viską grąžinsiu!!',
         tactics: ['pazistamas', 'skuba', 'gailestis', 'paslaptis'] }
     ],
-    rule: 'Gavęs(-usi) prašymą iš „draugo“, pats(-i) jam paskambink žinomu numeriu.'
+    rule: 'Gavęs(-usi) prašymą iš „draugo“, pats(-i) jam paskambink žinomu numeriu.',
+    act: ['Paskambinti draugei senu, žinomu numeriu arba paklausti gyvai, prieš ką nors pervedant.', 'Pervesti pinigus, nes draugei reikia pagalbos skubiai.', 'Paprašyti atsiųsti nuotrauką ir tada pervesti.']
   },
 
   /* 5 */ {
@@ -203,7 +208,8 @@ window.SITS = [
       { sender: 'kristina_shop22', text: 'Sveiki! Perku už visą kainą 😊 Jau apmokėjau per „Vinted“ saugų mokėjimą. Kad gautumėte pinigus, patvirtinkite gavimą įvesdami kortelės duomenis. Nuoroda galioja 1 val.', link: 'vinted-lt.saugus-mokejimas.com',
         tactics: ['duomenys', 'nuoroda', 'skuba', 'institucija'] }
     ],
-    rule: 'Parduodant nereikia įvesti kortelės duomenų. Atsiskaityk tik platformoje.'
+    rule: 'Parduodant nereikia įvesti kortelės duomenų. Atsiskaityk tik platformoje.',
+    act: ['Bendrauti ir atsiskaityti tik platformoje, kortelės duomenų niekur neįvesti.', 'Patvirtinti mokėjimą per nuorodą, nes pirkėjas jau sumokėjo.', 'Persikelti pokalbį į „WhatsApp“, kad būtų greičiau.']
   },
 
   /* 6 */ {
@@ -239,7 +245,8 @@ window.SITS = [
         text: 'Sveiki!\nIeškome finansų asistentų. Tereikia 1 valandos per dieną: į savo banko sąskaitą gausite klientų pervedimus ir persiųsite juos toliau, o 10 % pasiliksite sau. Patirties nereikia!\nNorėdami pradėti, sumokėkite 20 € registracijos mokestį. Vietų liko nedaug – rašykite „Telegram“ @easyjob_lt',
         tactics: ['pelnas', 'isanksto', 'kitaplatforma', 'skuba'] }
     ],
-    rule: 'Darbdavys neprašo mokėti, o svetimų pinigų persiuntimas yra nusikaltimas.'
+    rule: 'Darbdavys neprašo mokėti, o svetimų pinigų persiuntimas yra nusikaltimas.',
+    act: ['Nemokėti jokio mokesčio ir niekada nepriimti bei nepersiųsti svetimų pinigų per savo sąskaitą.', 'Sumokėti registracijos mokestį, nes jis greitai atsipirks.', 'Sutikti išbandyti vieną pervedimą ir tada nuspręsti.']
   },
 
   /* 7 */ {
@@ -272,7 +279,8 @@ window.SITS = [
       { sender: 'technoparkas.lt_prizai', text: '🎉🎉 SVEIKINAME!!! Jūs laimėjote „iPhone 16 Pro“! Norėdami atsiimti prizą, per 2 valandas sumokėkite 4,99 € siuntimo ir draudimo mokestį. Kitu atveju prizas atiteks kitam dalyviui!', link: 'technopark-prizai.com/atsiimti',
         tactics: ['pelnas', 'skuba', 'institucija', 'mazasuma', 'nuoroda'] }
     ],
-    rule: 'Už tikrą laimėjimą mokėti nereikia.'
+    rule: 'Už tikrą laimėjimą mokėti nereikia.',
+    act: ['Patikrinti paskyrą ir viešą konkurso įrašą, o už prizą nieko nemokėti.', 'Sumokėti 4,99 €, nes „iPhone“ vertas daug daugiau.', 'Atsiųsti asmens kodą, kad greičiau atsiųstų prizą.']
   },
 
   /* 8 */ {
@@ -305,7 +313,8 @@ window.SITS = [
       { sender: 'Bilietai Vilnius', text: 'Turiu 2 VIP bilietus į LUNA K.!!! 🔥 Tik 60 € už abu, nes skubiai išvažiuoju į užsienį. Jau 5 žmonės klausia, tad kas pirmas perves, to ir bilietai. Pervesk į LT12 3456 7890 1234 5678 ir iškart atsiųsiu PDF 📩',
         tactics: ['fomo', 'isanksto', 'skuba', 'kiti', 'pelnas'] }
     ],
-    rule: 'Mokėk tik tada, kai bilietas jau yra tavo paskyroje arba rankose.'
+    rule: 'Mokėk tik tada, kai bilietas jau yra tavo paskyroje arba rankose.',
+    act: ['Mokėti tik tada, kai bilietas jau perkeltas į tavo paskyrą arba patikrintas susitikus.', 'Pervesti iš karto, kad bilietų nenupirktų kiti.', 'Paprašyti PDF bilieto nuotraukos ir tada sumokėti.']
   },
 
   /* 9 */ {
@@ -338,7 +347,8 @@ window.SITS = [
       { sender: 'Pagalba Emiliui ❤️', text: '😢 SKUBIAI! 3 metų Emiliui reikalinga operacija Vokietijoje, liko surinkti tik 2 000 €! Kiekvienas euras gali išgelbėti gyvybę. Aukokite į mamos asmeninę sąskaitą arba per nuorodą. Pasidalykite, neleiskite mažyliui užgesti! 🙏', link: 'pagalba-emiliui.top',
         tactics: ['gailestis', 'skuba', 'nuoroda'] }
     ],
-    rule: 'Aukok tik patikrintoms organizacijoms ir tik į jų sąskaitą.'
+    rule: 'Aukok tik patikrintoms organizacijoms ir tik į jų sąskaitą.',
+    act: ['Patikrinti organizaciją Registrų centre ir aukoti tik į organizacijos sąskaitą.', 'Paaukoti iš karto, nes kiekviena minutė svarbi.', 'Pasidalyti įrašu, kad paaukotų kiti, net jei pats nepatikrinai.']
   },
 
   /* 10 */ {
@@ -371,6 +381,7 @@ window.SITS = [
       { sender: 'golden.circle.lt', text: 'Labas! 💸 Kviečiu prisijungti prie „Golden Circle“. Įnašas – tik 50 €. Pakviesk 3 draugus: kai jie sumokės, gausi 150 € ir tavo investicija atsipirks trigubai! Kuo daugiau žmonių po tavimi, tuo daugiau uždirbi. Jau 2 000 narių! 🚀', link: 't.me/goldencircle_lt',
         tactics: ['pelnas', 'kiti', 'isanksto', 'kitaplatforma'] }
     ],
-    rule: 'Jei uždirbama iš naujų narių įnašų, o ne iš produkto, tai piramidė.'
+    rule: 'Jei uždirbama iš naujų narių įnašų, o ne iš produkto, tai piramidė.',
+    act: ['Paklausti, ką bendruomenė parduoda, ir nemokėti įnašo, jei uždirbama iš naujų narių.', 'Sumokėti 50 € ir greitai pakviesti tris draugus.', 'Prisijungti, bet pakviesti tik tuos, kurie gali sau leisti prarasti pinigus.']
   }
 ];

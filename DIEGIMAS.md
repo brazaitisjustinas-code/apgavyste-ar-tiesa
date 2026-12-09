@@ -14,7 +14,10 @@ Taškai: +100 už atpažintą apgavystę, +100 kai tavo žinutė apgavo kitą ž
 Failai:
 - `index.html` – žaidimas.
 - `situacijos.js` – 10 situacijų tekstai: tikros žinutės, patarimai, taisyklės. Tekstus taisyk čia.
+- `iliustracijos.js` – 10 situacijų iliustracijų (SVG). Spalvos keičiasi pagal režimą.
 - `variklis.js` – žaidimo logika (ta pati ir serveryje).
+
+Detektyvo rangai, pasiekimai, pažymėti požymiai ir saugaus veiksmo pasirinkimai skaičiuojami mokinio naršyklėje, todėl serverio (`Code.gs`) jiems keisti nereikia. Taškų sistema ir lyderių lentelė lieka serveryje kaip anksčiau.
 - `config.js` – serverio adresas.
 - `Code.gs` – serveris. Jo GitHub'e nėra (jame PIN kodas), jis yra projekto failuose.
 

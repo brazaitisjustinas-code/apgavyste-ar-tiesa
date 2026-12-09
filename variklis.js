@@ -5,7 +5,10 @@
    ========================================================= */
 function apgEngine(store, cfg) {
   var GR = cfg.grace || 4;
-  var PA = cfg.pointsSpot || 100, PF = cfg.pointsFool || 100, PW = cfg.pointsWrite || 20;
+  function num(v, d) { return v === undefined || v === null || v === '' || isNaN(Number(v)) ? d : Number(v); }
+  // Taškai: detektyvas +100 už teisingą išvadą; apgavikas +200, jei apgavo; tikros žinutės autorius +100, jei patikėjo, −30, jei palaikė apgavyste.
+  var PA = num(cfg.pointsSpot, 100), PF = num(cfg.pointsFool, 200), PW = num(cfg.pointsWrite, 0);
+  var PR = num(cfg.pointsReal, 100), PX = num(cfg.penaltyReal, 30);
 
   function J(t) { if (!t) return null; try { return JSON.parse(t); } catch (e) { return null; } }
   function code4() { return String(Math.floor(1000 + Math.random() * 9000)); }
@@ -41,6 +44,25 @@ function apgEngine(store, cfg) {
     return 'review';
   }
 
+  /* ---------- vaidmenys: pusė rašo tikras žinutes, pusė – apgaulingas ----------
+     Raundo objekte r.real – tikrų žinučių autorių id. Senuose raunduose (be r.mix) visi rašo apgaulingas. */
+  function hashOf(t) { var h = 7; t = String(t); for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 1000003; return h; }
+  function roleOf(r, id) {
+    if (!r || !r.mix) return 'scam';
+    if ((r.real || []).indexOf(id) >= 0) return 'real';
+    if ((r.scam || []).indexOf(id) >= 0) return 'scam';
+    return hashOf(id + ':' + r.n) % 2 ? 'real' : 'scam'; // prisijungė jau prasidėjus raundui
+  }
+  function splitRoles(gid, n) {
+    var counts = J(store.getProps().rc) || {};
+    var ps = shuffle(store.players(gid).slice());
+    // pirmiausia tikras žinutes rašo tie, kurie jas rašė rečiau
+    ps.sort(function (a, b) { return (counts[a.id] || 0) - (counts[b.id] || 0); });
+    var half = Math.floor(ps.length / 2), real = [], scam = [];
+    ps.forEach(function (p, i) { if (i < half) { real.push(p.id); counts[p.id] = (counts[p.id] || 0) + 1; } else scam.push(p.id); });
+    return { real: real, scam: scam, rc: JSON.stringify(counts) };
+  }
+
   function maybeAssign(s) {
     if (!s.round || s.assigned || s.finished || s.now < s.round.writeEnd + GR * 1000) return s;
     store.lock(function () {
@@ -52,25 +74,33 @@ function apgEngine(store, cfg) {
     return st();
   }
 
-  // Kiekvienas žaidėjas gauna kito žaidėjo apgaulingą žinutę. Jei tokios nėra, – sistemos pavyzdį.
+  // Kiekvienas žaidėjas gauna vieną kito žaidėjo apgaulingą ir vieną kito žaidėjo tikrą žinutę.
+  // Jei tinkamos klasės draugo žinutės nėra, naudojamas paruoštas situacijos pavyzdys.
   function assign(s) {
     var r = s.round, gid = s.gameId;
     var players = shuffle(store.players(gid).slice());
-    var writers = shuffle(store.msgs(gid).filter(function (m) {
+    var ok = shuffle(store.msgs(gid).filter(function (m) {
       return Number(m.n) === r.n && !m.rejected && String(m.text || '').trim();
     }));
-    var j = 0, rows = [];
-    players.forEach(function (p) {
-      var a = null;
-      for (var k = 0; k < writers.length; k++) {
-        var c = writers[(j + k) % writers.length];
-        if (c.authorId !== p.id) { a = c; j = j + k + 1; break; }
+    var pools = { scam: { list: [], j: 0 }, real: { list: [], j: 0 } };
+    ok.forEach(function (m) { pools[roleOf(r, m.authorId)].list.push(m); });
+    function take(pool, pid) {
+      var L = pool.list;
+      for (var k = 0; k < L.length; k++) {
+        var c = L[(pool.j + k) % L.length];
+        if (c.authorId !== pid) { pool.j = pool.j + k + 1; return c; }
       }
+      return null;
+    }
+    var rows = [];
+    players.forEach(function (p) {
+      var a = take(pools.scam, p.id), l = take(pools.real, p.id);
       rows.push({ gid: gid, n: r.n, sit: r.sit, rid: p.id, receiver: p.name,
         aid: a ? a.authorId : 'sistema', author: a ? a.author : 'Sistema',
         sys: a ? '' : Math.floor(Math.random() * (cfg.sysVariants || 1)),
-        legit: Math.floor(Math.random() * (cfg.legitVariants || 2)),
-        order: Math.random() < 0.5 ? 0 : 1, pick: '', correct: '', time: '' });
+        legit: l ? '' : Math.floor(Math.random() * (cfg.legitVariants || 2)),
+        order: Math.random() < 0.5 ? 0 : 1, pick: '', correct: '', time: '',
+        lid: l ? l.authorId : '', lauthor: l ? l.author : '' });
     });
     if (rows.length) store.addGuesses(rows);
   }
@@ -78,6 +108,13 @@ function apgEngine(store, cfg) {
   function findMsg(msgs, n, aid) {
     for (var i = 0; i < msgs.length; i++) if (Number(msgs[i].n) === n && msgs[i].authorId === aid) return msgs[i];
     return null;
+  }
+  function legitOf(g, msgs) {
+    if (g.lid) {
+      var m = findMsg(msgs, Number(g.n), g.lid);
+      if (m && !m.rejected) return { obj: { sender: m.sender, subject: m.subject, text: m.text, link: m.link }, real: m };
+    }
+    return { obj: { legit: Number(g.legit) || 0 }, real: null };
   }
   function tactics(m) { return String(m && m.tactics || '').split(',').filter(String); }
 
@@ -90,7 +127,7 @@ function apgEngine(store, cfg) {
 
   function scores(gid, players, msgs, gs) {
     var by = {}, list = [];
-    players.forEach(function (p) { by[p.id] = { id: p.id, name: p.name, score: 0, correct: 0, answered: 0, got: 0, fooled: 0, written: 0 }; list.push(by[p.id]); });
+    players.forEach(function (p) { by[p.id] = { id: p.id, name: p.name, score: 0, correct: 0, answered: 0, got: 0, fooled: 0, written: 0, trusted: 0, doubted: 0 }; list.push(by[p.id]); });
     var rej = {};
     msgs.forEach(function (m) {
       if (m.rejected) { rej[m.n + '|' + m.authorId] = 1; return; }
@@ -101,8 +138,10 @@ function apgEngine(store, cfg) {
       if (r) { r.got++; if (!empty(g.pick)) { r.answered++; if (g.correct === 'TAIP') r.correct++; } }
       var a = by[g.aid];
       if (a && g.correct === 'NE' && !rej[g.n + '|' + g.aid]) a.fooled++;
+      var l = g.lid ? by[g.lid] : null;
+      if (l && !empty(g.pick) && !rej[g.n + '|' + g.lid]) { if (g.correct === 'TAIP') l.trusted++; else l.doubted++; }
     });
-    list.forEach(function (x) { x.score = x.correct * PA + x.fooled * PF + x.written * PW; });
+    list.forEach(function (x) { x.score = x.correct * PA + x.fooled * PF + x.written * PW + x.trusted * PR - x.doubted * PX; });
     list.sort(function (a, b) { return b.score - a.score || b.correct - a.correct || String(a.name).localeCompare(String(b.name)); });
     var rank = 0, prev = null;
     list.forEach(function (x, i) { if (x.score !== prev) { rank = i + 1; prev = x.score; } x.rank = rank; });
@@ -146,6 +185,7 @@ function apgEngine(store, cfg) {
     var p = player(s.gameId, id);
     if (!p) return { error: 'Žaidėjas nerastas. Prisijunk iš naujo.' };
     var tac = (Array.isArray(m.tactics) ? m.tactics : []).map(function (t) { return clip(t, 20).replace(/[^a-z_]/g, ''); }).filter(String).slice(0, 14).join(',');
+    if (roleOf(r, id) === 'real') tac = ''; // tikros žinutės manipuliacijos būdų neturi
     store.lock(function () {
       var old = findMsg(store.msgs(s.gameId), n, id);
       store.upsertMsg({ gid: s.gameId, n: n, sit: r.sit, authorId: id, author: p.name,
@@ -161,24 +201,27 @@ function apgEngine(store, cfg) {
     var players = store.players(gid), msgs = store.msgs(gid), gs = store.guesses(gid);
     var cur = s.round && s.round.n === n && !s.finished;
     var over = !cur || s.now >= s.round.guessEnd;
-    var out = { n: n, phase: phase(s), over: over };
+    var out = { n: n, phase: phase(s), over: over, pts: { spot: PA, fool: PF, real: PR, pen: PX, write: PW } };
+    if (cur) out.role = roleOf(s.round, id);
     var mine = findMsg(msgs, n, id);
     if (mine) out.mine = { sender: mine.sender, subject: mine.subject, text: mine.text, link: mine.link, tactics: tactics(mine), rejected: !!mine.rejected };
     var g = null;
     for (var i = 0; i < gs.length; i++) if (Number(gs[i].n) === n && gs[i].rid === id) { g = gs[i]; break; }
     if (g) {
-      var sc = scamOf(g, msgs), legit = { legit: Number(g.legit) || 0 };
+      var sc = scamOf(g, msgs), lg = legitOf(g, msgs);
       out.sit = Number(g.sit);
-      out.pair = Number(g.order) === 0 ? [sc.obj, legit] : [legit, sc.obj];
+      out.pair = Number(g.order) === 0 ? [sc.obj, lg.obj] : [lg.obj, sc.obj];
       if (!empty(g.pick) || over) {
         out.result = { pick: empty(g.pick) ? null : Number(g.pick), scamPos: Number(g.order) === 0 ? 0 : 1,
           correct: g.correct === 'TAIP', author: sc.real ? sc.real.author : null, tactics: sc.real ? tactics(sc.real) : null,
-          sysTactics: sc.real ? null : true };
+          sysTactics: sc.real ? null : true, rauthor: lg.real ? lg.real.author : null };
       }
     }
     if (over) {
-      out.mineRes = gs.filter(function (x) { return Number(x.n) === n && x.aid === id; })
-        .map(function (x) { return { receiver: x.receiver, answered: !empty(x.pick), fooled: x.correct === 'NE' }; });
+      out.mineRes = gs.filter(function (x) { return Number(x.n) === n && (x.aid === id || x.lid === id); })
+        .map(function (x) { return { receiver: x.receiver, answered: !empty(x.pick), kind: x.aid === id ? 'scam' : 'real',
+          fooled: x.aid === id && x.correct === 'NE', trusted: x.lid === id && x.correct === 'TAIP', doubted: x.lid === id && x.correct === 'NE' }; });
+      if (mine) out.mine.kind = out.mineRes.length ? out.mineRes[0].kind : (cur ? roleOf(s.round, id) : null);
     }
     var list = scores(gid, players, msgs, gs);
     out.top = list.slice(0, 10).map(function (x) { return { name: x.name, score: x.score, rank: x.rank }; });
@@ -276,16 +319,20 @@ function apgEngine(store, cfg) {
     s.phase = phase(s);
     var players = store.players(gid), msgs = store.msgs(gid), gs = store.guesses(gid);
     var list = scores(gid, players, msgs, gs);
-    var out = { state: s, players: list, short: cfg.short || '', roster: store.avatars ? rosterOf(gid) : null };
+    var out = { state: s, players: list, short: cfg.short || '', roster: store.avatars ? rosterOf(gid) : null, pts: { spot: PA, fool: PF, real: PR, pen: PX, write: PW } };
     if (s.round) {
       var n = s.round.n;
       var rg = gs.filter(function (g) { return Number(g.n) === n; });
       out.cur = {
         subs: msgs.filter(function (m) { return Number(m.n) === n; }).map(function (m) {
           return { aid: m.authorId, author: m.author, sender: m.sender, subject: m.subject, text: m.text, link: m.link, tactics: tactics(m), rejected: !!m.rejected,
+            kind: roleOf(s.round, m.authorId),
             fooled: rg.filter(function (g) { return g.aid === m.authorId && g.correct === 'NE'; }).map(function (g) { return g.receiver; }),
-            spotted: rg.filter(function (g) { return g.aid === m.authorId && g.correct === 'TAIP'; }).map(function (g) { return g.receiver; }) };
+            spotted: rg.filter(function (g) { return g.aid === m.authorId && g.correct === 'TAIP'; }).map(function (g) { return g.receiver; }),
+            trusted: rg.filter(function (g) { return g.lid === m.authorId && g.correct === 'TAIP'; }).map(function (g) { return g.receiver; }),
+            doubted: rg.filter(function (g) { return g.lid === m.authorId && g.correct === 'NE'; }).map(function (g) { return g.receiver; }) };
         }),
+        roles: players.map(function (p) { return { id: p.id, name: p.name, role: roleOf(s.round, p.id) }; }),
         assigned: rg.length,
         answered: rg.filter(function (g) { return !empty(g.pick); }).length,
         correct: rg.filter(function (g) { return g.correct === 'TAIP'; }).length,
@@ -309,9 +356,11 @@ function apgEngine(store, cfg) {
       var gsS = Math.max(20, Math.min(600, Number(gsec) || cfg.guessSec || 60));
       var n = (s.round ? s.round.n : 0) + 1;
       sit = Math.max(0, Math.min((cfg.sitCount || 10) - 1, Number(sit) || 0));
-      var r = { n: n, sit: sit, start: now, writeSec: ws, guessSec: gsS, writeEnd: now + ws * 1000, guessEnd: now + (ws + GR + gsS) * 1000 };
+      var roles = splitRoles(s.gameId, n);
+      var r = { n: n, sit: sit, start: now, writeSec: ws, guessSec: gsS, writeEnd: now + ws * 1000, guessEnd: now + (ws + GR + gsS) * 1000,
+                mix: 1, real: roles.real, scam: roles.scam };
       var played = s.played.slice(); played.push(sit);
-      store.setProps({ round: JSON.stringify(r), assigned: '', finished: '', played: JSON.stringify(played) });
+      store.setProps({ round: JSON.stringify(r), assigned: '', finished: '', played: JSON.stringify(played), rc: roles.rc });
     });
     return api_teacher(pin);
   }
@@ -361,7 +410,7 @@ function apgEngine(store, cfg) {
   function api_newGame(pin) {
     checkPin(pin);
     store.lock(function () {
-      store.setProps({ code: code4(), gameId: store.uuid(), round: '', assigned: '', finished: '', played: '[]', pc: '0', av: '0' });
+      store.setProps({ code: code4(), gameId: store.uuid(), round: '', assigned: '', finished: '', played: '[]', pc: '0', av: '0', rc: '{}' });
     });
     return api_teacher(pin);
   }

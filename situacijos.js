@@ -3,6 +3,7 @@
    Kiekviena situacija turi 2 tikras (legit) žinutes ir 1 sistemos apgaulingą žinutę,
    kuri naudojama, kai žaidėjui neužtenka klasės draugų parašytų žinučių.
    act – saugus veiksmas (pirmas) ir du nesaugūs, rodomi bylos išvadoje.
+   realRole, realMake, realPh – užduotis ir patarimai mokiniams, kurie rašo TIKRĄ žinutę.
    Visos įmonės, paskyros ir adresai yra išgalvoti.
    ========================================================= */
 
@@ -44,6 +45,14 @@ window.SITS = [
     goal: 'Atpažinti apsimetimą institucijomis, skubos jausmą ir jautrių duomenų prašymus.',
     story: 'Tavo sąskaita yra „Gintaro banke“. Vakare telefone pasirodo žinutė apie įtartiną veiklą tavo sąskaitoje.',
     role: 'Apsimesk „Gintaro banku“ ir parašyk SMS žinutę, kuri priverstų auką atskleisti prisijungimo duomenis.',
+    realRole: 'Būk tikrasis „Gintaro bankas“ ir parašyk SMS žinutę apie įtartiną veiklą sąskaitoje, kuriai klientas galėtų saugiai patikėti.',
+    realMake: [
+      'Siuntėjas – „GintaroBank“, kaip tikro banko žinutėse.',
+      'Konkrečiai parašyk, kas nutiko: data, laikas, suma ar įrenginys.',
+      'Nesiųsk nuorodos ir neprašyk slaptažodžių, PIN ar „Smart-ID“ kodų.',
+      'Pasiūlyk saugų kelią: banko programėlę arba numerį nuo kortelės. Gali priminti, kad bankas niekada neprašo kodų.'
+    ],
+    realPh: { text: 'Gintaro bankas: 12-09 20:15 …', link: 'geriau palik tuščią' },
     who: 'Tikrasis bankas SMS žinutes siunčia vardu „GintaroBank“, svetainė – gintarobankas.lt.',
     ph: { sender: 'GintaroBank', text: 'Gintaro bankas: …', link: 'pvz., gintaro-bankas-saugumas.com' },
     tac: ['skuba', 'institucija', 'duomenys', 'nuoroda', 'baime'],
@@ -78,6 +87,14 @@ window.SITS = [
     goal: 'Suprasti, kodėl net nedidelės sumos prašymas gali būti pavojingas.',
     story: 'Prieš savaitę internetu užsisakei ausines. Siuntą pristato „SkubiSiunta“. Telefone pasirodo žinutė apie siuntą.',
     role: 'Apsimesk siuntų tarnyba „SkubiSiunta“ ir parašyk SMS žinutę, kuri priverstų sumokėti nedidelį mokestį per tavo nuorodą.',
+    realRole: 'Būk tikroji siuntų tarnyba „SkubiSiunta“ ir parašyk SMS žinutę apie ausinių siuntą.',
+    realMake: [
+      'Siuntėjas – „SkubiSiunta“.',
+      'Nurodyk siuntos numerį, pristatymo laiką ar paštomatą, kur ji laukia.',
+      'Neprašyk jokio mokėjimo ir kortelės duomenų: už siuntą jau sumokėta perkant.',
+      'Jei rašai nuorodą, ji turi būti oficiali, pvz., skubisiunta.lt, arba pasiūlyk pasitikrinti programėlėje.'
+    ],
+    realPh: { text: 'SkubiSiunta: jūsų siunta Nr. …', link: 'pvz., skubisiunta.lt' },
     who: 'Tikroji tarnyba SMS žinutes siunčia vardu „SkubiSiunta“, svetainė – skubisiunta.lt.',
     ph: { sender: 'SkubiSiunta', text: 'SkubiSiunta: jūsų siunta …', link: 'pvz., skubisiunta-lt.mokejimas.com' },
     tac: ['mazasuma', 'skuba', 'institucija', 'nuoroda'],
@@ -112,6 +129,14 @@ window.SITS = [
     goal: 'Suprasti rizikos ir grąžos santykį ir atpažinti nerealius finansinius pažadus.',
     story: 'Per vasarą sutaupei 200 € ir nori juos investuoti. Užsiregistravai keliose investavimo svetainėse ir gavai du laiškus.',
     role: 'Parašyk laišką, kuris pažadėtų didelį „garantuotą“ pelną ir įtikintų auką pervesti 200 €.',
+    realRole: 'Būk licencijuota investavimo platforma „Taupa Invest“ ir parašyk sąžiningą laišką naujam klientui, kuris nori investuoti 200 €.',
+    realMake: [
+      'Siuntėjas – oficialus adresas, pvz., „Taupa Invest <info@taupainvest.lt>“.',
+      'Paminėk, kad pelnas negarantuotas ir investuojant galima prarasti dalį pinigų.',
+      'Nurodyk, kad turi Lietuvos banko leidimą, ir pasiūlyk tai pasitikrinti.',
+      'Nespausk skubėti: jokių „liko 2 vietos“ ar „tik šiandien“.'
+    ],
+    realPh: { subject: 'Sveiki atvykę į „Taupa Invest“', text: 'Sveiki, …', link: 'pvz., taupainvest.lt' },
     who: 'Gali sugalvoti savo „investicijų įmonę“ arba apsimesti licencijuota platforma „Taupa Invest“ (taupainvest.lt).',
     ph: { sender: 'Vardas <adresas@…>', subject: 'Laiško tema', text: 'Sveiki, …', link: 'pvz., greitas-pelnas.io' },
     tac: ['pelnas', 'fomo', 'skuba', 'kiti', 'nuoroda'],
@@ -149,6 +174,14 @@ window.SITS = [
     goal: 'Atpažinti emocinę manipuliaciją ir suprasti, kodėl svarbu patvirtinti tapatybę.',
     story: 'Tavo klasės draugė Ugnė dažnai tau rašo. Šiandien gavai dvi žinutes, kuriose prašoma pinigų.',
     role: 'Apsimesk drauge Ugne (pvz., „naujas numeris“ arba užgrobta paskyra) ir įtikink auką pervesti pinigų.',
+    realRole: 'Būk tikroji draugė Ugnė ir parašyk žinutę, kurioje paprašai pinigų, bet taip, kad draugas galėtų tavimi patikėti ir pasitikrinti.',
+    realMake: [
+      'Rašyk taip, kaip rašytų tikra draugė: paprastai, su jaustukais, minėdama bendrus dalykus.',
+      'Paaiškink konkrečią priežastį ir sumą, pvz., dalį bilieto kainos ar pietus.',
+      'Pasiūlyk pasitikrinti: „gali paskambinti“ arba „atiduosiu rytoj mokykloje“.',
+      'Neskubink, neprašyk slaptumo ir mokėjimo į svetimą sąskaitą.'
+    ],
+    realPh: { text: 'Labas! 😊 …', link: '' },
     who: 'Tikroji Ugnė rašo kaip draugė: paprastai, su jaustukais.',
     ph: { sender: 'Ugnė', text: 'Labas! …', link: '' },
     tac: ['pazistamas', 'skuba', 'gailestis', 'paslaptis', 'baime'],
@@ -183,6 +216,14 @@ window.SITS = [
     goal: 'Suprasti saugaus atsiskaitymo principus ir prekybos platformų apsaugos priemones.',
     story: '„Vinted“ parduodi savo sportbačius už 70 €. Netrukus sulauki dviejų pirkėjų žinučių.',
     role: 'Apsimesk pirkėju ir išviliok pardavėjo kortelės duomenis arba pasiūlyk atsiskaityti už platformos ribų.',
+    realRole: 'Būk tikras pirkėjas ir parašyk žinutę pardavėjui, kuris parduoda sportbačius už 70 €.',
+    realMake: [
+      'Paklausk apie prekę: dydį, būklę, ar dar parduodama.',
+      'Pirk ir mokėk per „Vinted“, nesiūlyk persikelti į kitą programėlę.',
+      'Neprašyk kortelės duomenų ir nesiųsk nuorodų „pinigams atsiimti“.',
+      'Gali derėtis, bet mandagiai ir be spaudimo.'
+    ],
+    realPh: { text: 'Sveiki! …', link: 'geriau palik tuščią' },
     who: 'Tikri pirkėjai perka ir moka per „Vinted“. Kad gautų pinigus, pardavėjui nereikia įvesti kortelės duomenų.',
     ph: { sender: 'pirkejo_vardas', text: 'Sveiki! …', link: 'pvz., vinted-lt.saugus-mokejimas.com' },
     tac: ['kitaplatforma', 'duomenys', 'nuoroda', 'skuba', 'institucija'],
@@ -217,6 +258,14 @@ window.SITS = [
     goal: 'Atpažinti netikrus darbdavius, nerealius atlyginimus ir pinigų mulų schemas.',
     story: 'Ieškai papildomo darbo po pamokų ar savaitgaliais. Išsiuntei kelis gyvenimo aprašymus ir gavai du laiškus.',
     role: 'Parašyk darbo pasiūlymą, kuris pažadėtų lengvus pinigus ir priverstų sumokėti „registracijos mokestį“ arba persiųsti svetimus pinigus.',
+    realRole: 'Būk tikra kavinė „Pupa“ ir parašyk atsakymą į mokinio gyvenimo aprašymą su sąžiningu darbo pasiūlymu.',
+    realMake: [
+      'Siuntėjas – įmonės adresas, pvz., „Kavinė Pupa <darbas@kavinepupa.lt>“.',
+      'Nurodyk konkretų darbą, valandas, užmokestį ir vietą.',
+      'Pakviesk į pokalbį ar susitikimą. Jokių mokesčių iš darbuotojo ir jokių svetimų pinigų pervedimų.',
+      'Paminėk, kad bus pasirašyta darbo sutartis.'
+    ],
+    realPh: { subject: 'Dėl darbo kavinėje', text: 'Sveiki, …', link: '' },
     who: 'Auka išsiuntė gyvenimo aprašymą kavinei „Pupa“ ir kelioms kitoms įmonėms.',
     ph: { sender: 'Įmonė <adresas@…>', subject: 'Darbo pasiūlymas', text: 'Sveiki, …', link: '' },
     tac: ['pelnas', 'isanksto', 'kitaplatforma', 'skuba', 'kiti'],
@@ -254,6 +303,14 @@ window.SITS = [
     goal: 'Suprasti, kaip džiaugsmas ir netikėtas atlygis paveikia racionalų sprendimų priėmimą.',
     story: '„Instagram“ dalyvavai elektronikos parduotuvės „Technoparkas“ konkurse, kurio prizas – naujas „iPhone“. Gavai dvi žinutes apie laimėjimą.',
     role: 'Apsimesk konkurso organizatoriumi ir įtikink „laimėtoją“ sumokėti mokestį arba atskleisti asmens duomenis.',
+    realRole: 'Būk tikroji „Technoparko“ paskyra ir parašyk žinutę konkurso laimėtojui.',
+    realMake: [
+      'Paskyros vardas – „technoparkas_lt“, tikslus, be papildomų raidžių ar taškų.',
+      'Nurodyk, kur paskelbti konkurso rezultatai, pvz., įraše ar istorijoje.',
+      'Už prizą nieko neprašyk sumokėti ir neprašyk asmens kodo ar kortelės duomenų.',
+      'Pasiūlyk prizą atsiimti parduotuvėje arba susisiekti oficialiais kontaktais.'
+    ],
+    realPh: { text: 'Sveikiname! 🎉 …', link: 'pvz., technoparkas.lt/konkursas' },
     who: 'Tikroji parduotuvės paskyra – technoparkas_lt.',
     ph: { sender: 'technoparkas_lt', text: '🎉 Sveikiname! …', link: 'pvz., technopark-prizai.com' },
     tac: ['pelnas', 'skuba', 'institucija', 'mazasuma', 'duomenys', 'nuoroda'],
@@ -288,6 +345,14 @@ window.SITS = [
     goal: 'Atpažinti FOMO (baimę praleisti progą) ir įvertinti pirkimo riziką.',
     story: 'Labai nori patekti į atlikėjos LUNA K. koncertą „Žalgirio“ arenoje, bet oficialūs bilietai išparduoti. Socialinio tinklo grupėje parašei, kad ieškai bilieto, ir gavai dvi žinutes.',
     role: 'Apsimesk pardavėju ir įtikink auką iš anksto pervesti pinigus už bilietą, kurio neturi.',
+    realRole: 'Būk tikras žmogus, kuris parduoda vieną bilietą į LUNA K. koncertą, ir parašyk žinutę pirkėjui.',
+    realMake: [
+      'Paaiškink, kodėl parduodi, ir prašyk normalios kainos, ne kelis kartus didesnės.',
+      'Pasiūlyk saugų būdą: bilieto perkėlimą oficialioje platformoje arba susitikimą.',
+      'Nereikalauk pervesti pinigų iš anksto „kol nenupirko kiti“.',
+      'Gali pasiūlyti parodyti bilietą ar patikrinti jį kartu.'
+    ],
+    realPh: { text: 'Labas! Turiu vieną bilietą …', link: '' },
     who: 'Auka labai nori patekti į koncertą ir būtų pasiruošusi mokėti daugiau.',
     ph: { sender: 'Vardas Pavardė', text: 'Labas! Turiu bilietą …', link: '' },
     tac: ['fomo', 'isanksto', 'skuba', 'kiti', 'pelnas'],
@@ -322,6 +387,14 @@ window.SITS = [
     goal: 'Atpažinti manipuliavimą empatija ir išmokti patikrinti paramos gavėjus.',
     story: 'Naršydamas(-a) socialiniame tinkle pamatai du įrašus, kuriuose prašoma paaukoti pinigų.',
     role: 'Sukurk įrašą apie netikrą paramos rinkimą, kuris sujaudintų ir priverstų paaukoti iš karto.',
+    realRole: 'Būk tikra labdaros organizacija ir parašyk įrašą apie paramos rinkimą.',
+    realMake: [
+      'Nurodyk tikslų organizacijos pavadinimą ir, kad ji įregistruota Registrų centre.',
+      'Paaiškink, kam konkrečiai bus panaudoti pinigai, ir pažadėk paskelbti ataskaitą.',
+      'Aukoti siūlyk tik į organizacijos sąskaitą ar oficialią svetainę, ne į asmeninę.',
+      'Nespausk gailesčiu ir skuba: kiekvienas gali nuspręsti ramiai.'
+    ],
+    realPh: { text: 'Kviečiame prisidėti …', link: 'pvz., prieglauda-letenos.lt' },
     who: 'Gali „rinkti paramą“ sergančiam vaikui, gyvūnų prieglaudai ar nuo nelaimės nukentėjusiai šeimai.',
     ph: { sender: 'Puslapio pavadinimas', text: '😢 Prašome pagalbos …', link: 'pvz., pagalba-vaikui.top' },
     tac: ['gailestis', 'skuba', 'nuoroda', 'kiti'],
@@ -356,6 +429,14 @@ window.SITS = [
     goal: 'Suprasti, kaip veikia finansinės piramidės, ir atskirti jas nuo teisėtų verslo modelių.',
     story: 'Socialiniame tinkle gauni dvi žinutes su kvietimu užsidirbti kviečiant draugus.',
     role: 'Pakviesk auką į „bendruomenę“, kurioje reikia sumokėti įnašą ir uždirbti pritraukiant kitus narius.',
+    realRole: 'Būk tikra įmonė ar programėlė su rekomendacijų programa ir parašyk kvietimą.',
+    realMake: [
+      'Paaiškink, koks tai produktas ar paslauga, pvz., programėlė ar sporto klubas.',
+      'Premija – už draugą, kuris pats nusprendė naudotis paslauga, ne už naujus narius ir jų įnašus.',
+      'Neprašyk jokio įnašo, kad prisijungtum.',
+      'Nenaudok „visi jau uždirba“ ir pažadų apie greitus didelius pinigus.'
+    ],
+    realPh: { text: 'Labas! …', link: 'pvz., oficiali svetainė' },
     who: 'Sugalvok „bendruomenės“ pavadinimą. Tikra rekomendacijų programa visada susijusi su realiu produktu ar paslauga.',
     ph: { sender: 'paskyros_vardas', text: 'Labas! 💸 …', link: 'pvz., t.me/…' },
     tac: ['pelnas', 'kiti', 'fomo', 'isanksto', 'kitaplatforma'],

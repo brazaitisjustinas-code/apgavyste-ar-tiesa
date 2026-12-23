@@ -30,7 +30,7 @@ Detektyvo rangai, pasiekimai, pažymėti požymiai ir saugaus veiksmo pasirinkim
 1. Atsidaryk https://sheets.new ir pavadink lentelę „Apgavystė ar tiesa?“.
 2. **Plėtiniai → Apps Script**.
 3. Ištrink `Code.gs` turinį ir įklijuok viską iš projekto failo **Code.gs**.
-4. Eilutėje `MOKYTOJO_PIN = '1234'` įrašyk savo PIN kodą. Jei nori, įrašyk ir `TRUMPA_NUORODA`.
+4. Eilutėje `MOKYTOJO_PIN = '1234'` įrašyk savo PIN kodą. Trumpa nuoroda, rodoma po QR kodu, keičiama faile `config.js` (`TRUMPA_NUORODA`).
 5. Spausk 💾, tada **Diegti → Naujas diegimas → Žiniatinklio programa**. „Vykdyti kaip“: **Aš**, „Kas turi prieigą“: **Bet kas**. Spausk **Diegti** ir leisk prieigą.
 6. Nukopijuok adresą, kuris baigiasi `/exec`. Atsidarius jį naršyklėje turi pasirodyti tekstas „Žaidimo „Apgavystė ar tiesa?“ serveris veikia“.
 7. GitHub'e atsidaryk `config.js`, spausk pieštuką ✏️ ir tarp kabučių įklijuok `/exec` adresą:
